@@ -4,7 +4,9 @@
 
 - Figma file: https://www.figma.com/design/T4VtPva9v2Lcjm2czgZTnh/Children-s-Store-Inventory-%E2%80%93-FE-Assignment--Copy-?node-id=1-2.
 - Assignment requirements: docs/brief.md. Approved plan: docs/plan.md.
-- Figma MCP is already configured. Use it to inspect the provided frame or component links directly.
+- Use docs/design-specs.md and the exports in docs/figma/ as the design references.
+- Don't call Figma MCP or open Figma in Chrome unless I explicitly allow it.
+- Ask me for missing values instead of estimating them from screenshots.
 - Use the exact design tokens, typography, spacing, assets and component states from Figma.
 - Treat MCP-generated code as a design reference, not production-ready code. Adapt it to our stack and existing components.
 - If requirements are unclear, conflicting or unavailable through MCP, ask me instead of guessing.
