@@ -130,7 +130,7 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 - Scroll over the viewer zooms first. Once the limit in that scroll direction is reached, the page scrolls.
 - Touch gestures (see `brief.md`): use `touch-action: pan-y` where appropriate and verify that they work together.
 - Rotation is around the vertical axis only. Start camera and angle match `toy-biplane-000.png`.
-- Right button (↻) goes to the next render angle, left (↺) to the previous. Checked against all eight
+- Right button (↻) adds 45° to the current angle, left (↺) subtracts 45°. Direction checked against all eight
   renders: with each step the side facing the viewer moves right. That is a positive `rotation.y` in
   three.js, and dragging right turns the same way.
 - The shadow is identical in the renders checked, so rotate the model and keep camera, lights and shadow still.

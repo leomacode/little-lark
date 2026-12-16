@@ -6,6 +6,7 @@ Scored on: fidelity, responsiveness, polish (microinteractions) and thinking (RE
 ## References
 
 - Frames: `docs/figma/01-desktop.png`, `02-side-panel.png`, `03-mobile.png`, `components.png`.
+- Original designer notes: `docs/figma/notes-01.png`, `notes-02.png`, `notes-03.png`.
 - Measurements: "Verified Figma findings" in `plan.md`.
 - Use the tokens in docs/design-specs.md.
 - Exports win on exact wording.
@@ -72,14 +73,16 @@ Scored on: fidelity, responsiveness, polish (microinteractions) and thinking (RE
 
 ### 3D viewer
 
-- Drag to rotate 360°. Rotate buttons turn the model 45° with a smooth animation.
+- Dragging rotates the model continuously through 360°, without snapping to 45° steps.
+- Rotate buttons turn the model 45° from its current angle with a smooth animation. After a free drag they do not
+  snap back to a fixed angle grid.
 - Zoom with scroll, pinch or + and −, from 1× to 2×, with the same limits for every input.
 - Disable a zoom button when its limit is reached: zoom-out at 1×, zoom-in at 2×.
 - Mobile: a horizontal one-finger drag rotates, vertical gestures scroll the page, pinch zooms.
   The rotate and zoom buttons work too.
 - Never auto-rotate. Show a supplied render while the model loads.
 - Match the initial camera, orientation, lighting and framing to `toy-biplane-000.png`.
-- Render order 000, 045, 090… defines the rotation direction: right button (↻) = next angle, left (↺) = previous.
+- Render order 000, 045, 090… defines the rotation direction: right button (↻) turns towards the next render, left (↺) towards the previous.
 - References cover eight rotation angles at 45° intervals, at both 1× and 2× zoom.
 - "Drag to rotate" hint and "360° view" badge.
 
@@ -149,7 +152,7 @@ Search, notifications and the Revenue tab are not in any screen: leave them out 
 ## Decisions
 
 - Mobile-first CSS; desktop breakpoint 1280px.
-- 481–1279px: keep the mobile structure and use the extra width naturally. No separate tablet design.
+- 481–1279px: keep the mobile structure and use the extra width naturally. No separate tablet design and no 480px maximum content width.
 - Shared components and data; separate desktop table and mobile product list.
 - Native <dialog> for the restock panel.
 - Custom SVG chart; React Three Fiber for the 3D viewer.
