@@ -5,18 +5,17 @@ Figma findings, decisions and build order.
 
 ## Inputs still needed
 
-| Input | Where it goes | Blocks |
-| --- | --- | --- |
-| Design tokens and exact font weights | `docs/design-specs.md` | Step 1 |
-| Frame exports (screens, components) | `docs/figma/` | Step 1 and every visual check |
-| Icon SVGs used in the design | `src/assets/icons/` | Step 3 |
-| Delivery times: Happy Hands Trading, Nordic Play Supply | `docs/brief.md` | Step 12 |
+None.
+
+Available: the Components page export, `docs/figma/components.png`. It covers component states, the input
+error and disabled variants, selected product rows, and all eight viewer angles at 1x and 2x zoom.
 
 No Figma MCP or Chrome access. Anything missing from these inputs is a question, not a guess.
 
 ## Verified Figma findings
 
-Read from layer metadata and frame notes. Sizes in px. Colours, type and effects are not verified yet.
+Read from layer metadata, frame notes and the exports in `docs/figma/`. Sizes in px. All design tokens,
+including colours and shadows, are in `design-specs.md`.
 
 ### Desktop, 1440 x 1024
 
@@ -39,12 +38,26 @@ Read from layer metadata and frame notes. Sizes in px. Colours, type and effects
 
 - Y axis 250–450 with grid lines at 250, 350 and 450.
 - Six equal columns; each point is centred in its column.
-- Desktop points 6, current week 10. The mobile frame has no separate point layers: check the export.
+- Points 6, current week 10, on desktop and mobile.
+- The line flattens at every point: cubic Bézier segments with both control points halfway between the weeks.
+  Measured on W43–W44; the other segments look the same.
+- W48 tooltip on desktop: 141 x 52, 15 above the point's centre, right edge 14.5 to the right of it.
 - The area closes at the 250 line. The average line spans the full plot width.
 
 ### Best seller viewer
 
 - Zoom 1x to 2x. Rotate buttons turn 45°. Never rotates on its own.
+- Dashed ring at 1x: ellipse of about 236 x 50, 5 dash and 5 gap, `border/accent` at 50% opacity. Arrowhead on
+  the right, pointing down, `border/accent` at 80%.
+- The 2x references show the ground shadow but no ring. The model in them is about 1.9 times its 1x size.
+- A disabled zoom button has 40% opacity.
+
+### Component details
+
+- Status bars: three bars, each 3 wide with a gap of 2, heights 6, 8 and 10, aligned at the bottom. Filled bars use
+  the status colour, the others the same colour at 30% opacity. In stock fills 3, Low stock 1, Out of stock 0.
+- Thumbnail colours are set per product: books teal, rings blue, biplane green.
+- The Products card and Overview icons use `icon/primary`, unlike the component defaults (`icon/accent`, `icon/secondary`).
 
 ## Decisions
 
@@ -53,17 +66,37 @@ Read from layer metadata and frame notes. Sizes in px. Colours, type and effects
 - The sidebar stays fixed on desktop; only the main area scrolls, and only when needed.
 - Everything except the chart row takes 534 of the main area's height. At 1280 x 800 the main area is
   776 high, so a chart row that avoids all scrolling would be 242. That is too small for the viewer.
+- The 380 minimum applies to the whole chart row (both cards). The 3D area fills the height left in its card.
 - The chart row therefore shrinks from 466 to a minimum of **380**, leaving about 138 of scrolling at
   1280 x 800. Provisionally accepted.
 - Step 13 checks whether tighter vertical gaps, using existing spacing tokens, reduce that scrolling.
   The 380 minimum stays. Record the final trade-off here, for the README.
 - On screens taller than 1024 the chart row stays at 466 and spare space is left below.
-- 481–1279px keeps the mobile structure and uses the extra width.
+- 481–1279px keeps the mobile structure and uses the extra width. The restock panel is full width there too.
+- Mobile KPI labels are vertically centred on their icons.
 
 ### Fonts
 
-- Playfair Display and Lato from Google Fonts, in the exact weights used in Figma.
-- Served locally as WOFF2 files from `src/assets/fonts/`, no request to Google at runtime.
+- Playfair Display and Lato, hosted locally through `@fontsource/playfair-display` and `@fontsource/lato`.
+- Import only the weights used in Figma: Playfair Display 600, Lato 400 and 700. No external font CDN.
+
+### Icons
+
+Figma component names (`Icon/<name>`) and shapes strongly match Lucide. Verified from the Figma Components page:
+reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"), default colour `icon/primary`.
+
+- Use `lucide-react` with named imports, `size={20}` and `strokeWidth={1.75}`. No icon SVG exports needed.
+- Render one icon with and without `absoluteStrokeWidth`, compare both against `docs/figma/components.png` and
+  use the closer match. Result: **to be recorded here in step 3**.
+- Map older Figma names to current `lucide-react` names (e.g. help-circle → `CircleHelp`, alert-triangle →
+  `TriangleAlert`, bar-chart → the matching chart icon). Compare each shape against `components.png` before choosing.
+- Match component-specific icon sizes where they differ from 20 (check the exports).
+- Colour with `currentColor` and semantic tokens; never hard-coded colours.
+- Decorative icons get `aria-hidden="true"`. Icon-only buttons get an accessible name.
+- No icon wrapper component or registry; import icons where they are used.
+- Implement only the icons visible on the assignment screens.
+- Status bars: CSS or inline SVG, matching the measured geometry. The rotation ring is covered under "Viewer".
+- If any other icon has no Lucide match, flag it during that step and ask.
 
 ### State
 
@@ -76,11 +109,11 @@ Read from layer metadata and frame notes. Sizes in px. Colours, type and effects
 ### Restock panel
 
 - One native `<dialog>` with `showModal()`, shared by desktop and mobile.
-- Closes with the close button, Cancel, Esc, backdrop and Place reorder. Inventory never changes.
 - Native `<select>` using Chrome's customisable styling (`appearance: base-select`). If that gets
   complicated, use the standard native select.
-- Esc with the dropdown open must close only the dropdown. Test in Chrome.
-- Quantity: whole numbers, minimum 1, no maximum. Invalid values show the Error variant and block submit.
+- Test the Esc order with the dropdown open in Chrome.
+- Quantity: whole numbers, minimum 1, no maximum. Invalid values show the Error variant with
+  "Enter a whole number of 1 or more." and block submit.
 
 ### Products
 
@@ -91,18 +124,27 @@ Read from layer metadata and frame notes. Sizes in px. Colours, type and effects
 
 - Model and fallback image are imported from `src/assets`; the model uses `?url`.
 - Loaded lazily, so three.js does not delay the dashboard.
-- Loading: 0° render. Failure: the same render, a subtle message and all viewer controls disabled.
+- Loading: 0° render. Failure: the same render, the message "3D view unavailable" and all viewer controls disabled.
 - A zoom button at its limit uses the grey state from the design.
 - Zoom buttons change zoom by 0.25x per click. Buttons, scroll and pinch share the same 1x–2x limits.
 - Scroll over the viewer zooms first. Once the limit in that scroll direction is reached, the page scrolls.
-- Touch: horizontal drag rotates, vertical drag scrolls the page, two-finger pinch zooms.
-  Use `touch-action: pan-y` where appropriate and verify that the gestures work together.
-- Rotation is around the vertical axis only.
+- Touch gestures (see `brief.md`): use `touch-action: pan-y` where appropriate and verify that they work together.
+- Rotation is around the vertical axis only. Start camera and angle match `toy-biplane-000.png`.
+- Right button (↻) goes to the next render angle, left (↺) to the previous. Checked against all eight
+  renders: with each step the side facing the viewer moves right. That is a positive `rotation.y` in
+  three.js, and dragging right turns the same way.
+- The shadow is identical in the renders checked, so rotate the model and keep camera, lights and shadow still.
+- The dashed ring lies on the ground plane in the 3D scene. It stays fixed while the model rotates and zooms
+  together with the model. If that isn't feasible, show it only at 1x and report it.
+- Keep the ring's arrowhead as drawn, although it points against the ↻ turn. The renders define the rotation direction.
+- A 45° turn takes `--duration-slow` (280ms) with `--ease-enter`; instant with reduced motion.
 - The 45° renders are visual references only and are not shipped.
 
 ### Chart
 
-- W48 tooltip is closed on load. Tooltips show on hover, focus and tap.
+- Tooltip content is specified in `brief.md`. The shared `weekChange` function calculates the percentage.
+- Tooltips are centred above their point and kept inside the chart. W48 keeps its left-side position from the
+  desktop reference, on mobile too.
 
 ### Interaction states
 
@@ -114,7 +156,7 @@ Figma has no Pressed variants, and no Focus variants for nav items and rows. Der
 | Focus | One shared ring on every control, taken from the Button Focus variant. |
 | Reduced motion | No slides or smooth rotation; state changes are immediate. |
 
-The exact token per component is added here in step 1, for review, once `design-specs.md` exists.
+The exact token per component is added here in step 1, for review, using the colours in `design-specs.md`.
 
 - Inactive nav items and filter tabs have hover and focus states but no action.
 - Inventory has `aria-current="page"`.
@@ -124,6 +166,9 @@ The exact token per component is added here in step 1, for review, once `design-
 | Deviation | Reason |
 | --- | --- |
 | Mobile KPI cards in a row share the height of the taller card (Figma: 132 beside 150) | Intentional: tidier row |
+| Mobile KPI labels all centred on their icons (Figma centres only "Sold this week") | Consistent alignment |
+| The ring may be partly visible at 2x (absent in the 2x references) | It is part of the 3D scene and zooms with the model |
+| Status bars and ring recreated in code instead of exported | Simple shapes; trade-off: matched by measurement |
 | W48 tooltip closed on load (shown in screen 01) | It is a hover/focus state |
 | Shorter chart row and possible scrolling at 1280 x 800 | Keeps the viewer usable |
 | Added pressed and focus states | Required by the brief, missing in Figma |
@@ -133,19 +178,24 @@ The exact token per component is added here in step 1, for review, once `design-
 
 ```text
 src/
-  assets/       model, renders, icons/, fonts/
+  assets/       model, renders
   styles/       tokens.css, global.css
   data/         inventory.ts    products, store totals, weekly sales, suppliers
-  lib/          inventory.ts    getStatus, weeklyRate
+  lib/          inventory.ts    getStatus, weeklyRate, weekChange
   components/   one folder per component: .tsx and .module.css
   App.tsx
 ```
 
-Approved dependencies, added in step 6: `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`.
+Approved dependencies, installed only in the step that needs them:
+
+- Step 1: `@fontsource/playfair-display`, `@fontsource/lato`.
+- Step 3: `lucide-react`.
+- Step 6: `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`.
 
 ## Build order
 
 Each step covers desktop and mobile, ends with build, lint and a visual check, then stops for review.
+After each step, add the task report's point 6 (AI decisions and corrections) to docs/ai-log.md.
 
 1. Tokens, fonts and global styles; remove the Vite demo (the build fails until then, because its images were deleted).
 2. Data and shared functions.
@@ -153,6 +203,9 @@ Each step covers desktop and mobile, ends with build, lint and a visual check, t
 4. Page shell: sidebar, app bar, page header.
 5. Best seller card with the static render, checked at card heights 466 and 380 and on mobile.
 6. 3D viewer: model, rotate, zoom, gestures, loading, failure. Early because it carries the greatest technical risk.
+   - 6b. Production check. Leo commits and pushes; Vercel deploys on push. Once the deployment has finished, Leo gives the
+     production URL. Then verify the production app, GLB loading, asset paths and the browser console.
+     Claude never triggers a deployment.
 7. KPI cards.
 8. Products card: header and filter tabs.
 9. Desktop table.
@@ -162,5 +215,13 @@ Each step covers desktop and mobile, ends with build, lint and a visual check, t
 13. Chart: axes, line, area, average. Then check the full dashboard at 1280 x 800, including tighter gaps.
 14. Chart tooltips.
 15. Final check at 320, 393, 480, 768, 1280 x 800 and 1440 x 1024; README.
+
+## Schedule
+
+- Thu 17 Dec: steps 1–6b (foundation, components, shell, 3D viewer, first production check)
+- Fri 18 Dec: steps 7–12 (KPI cards, products, table, list, restock panel and form). Internal deadline: everything works.
+- Sat 19 Dec: steps 13–14 (chart, tooltips, 1280 x 800 check), then polish
+- Sun 20 Dec: step 15 (final widths check, README), fresh install with npm ci
+- Mon 21 Dec: final check, send before 12:00
 
 Deadline: Monday 21 December, afternoon.
