@@ -141,6 +141,8 @@
 /* The button covers the whole row, so the row is clickable and the focus ring goes around it. */
 .button {
   display: block;
+  /* The space above and below the name, so scrolling to the button shows the whole row. */
+  scroll-margin-block: var(--space-2) var(--space-6);
   white-space: nowrap;
 
   &::after {

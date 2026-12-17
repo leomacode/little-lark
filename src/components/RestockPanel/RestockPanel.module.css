@@ -1,0 +1,128 @@
+.panel {
+  /* Not under [open]: the panel is still visible while it closes. */
+  flex-direction: column;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-bg-surface);
+  color: inherit;
+  box-shadow: var(--elevation-panel);
+  transform: translateX(100%);
+  /* display and overlay keep the panel visible and on top until it has slid out. */
+  transition:
+    transform var(--duration-base) var(--ease-exit),
+    display var(--duration-base) allow-discrete,
+    overlay var(--duration-base) allow-discrete;
+
+  @media (min-width: 1280px) {
+    inset: var(--space-3) var(--space-3) var(--space-3) auto;
+    width: var(--size-panel);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    transform: translateX(calc(100% + var(--space-3)));
+  }
+
+  &::backdrop {
+    background: var(--color-bg-scrim);
+    opacity: 0;
+    transition:
+      opacity var(--duration-base) var(--ease-exit),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+  }
+
+  &[open] {
+    display: flex;
+    transform: none;
+    transition-timing-function: var(--ease-enter);
+
+    &::backdrop {
+      opacity: 1;
+      transition-timing-function: var(--ease-enter);
+    }
+  }
+}
+
+@starting-style {
+  .panel[open] {
+    transform: translateX(100%);
+
+    @media (min-width: 1280px) {
+      transform: translateX(calc(100% + var(--space-3)));
+    }
+  }
+
+  .panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.heading {
+  display: grid;
+  flex: 1;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.meta {
+  color: var(--color-text-tertiary);
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+.closeIcon {
+  color: var(--color-icon-secondary);
+}
+
+/* Only the middle scrolls, so the header and footer stay in place on short screens. */
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-5) var(--space-6);
+  overflow-y: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* As in the KPI cards: the rows are shared, so the numbers stay aligned when one label wraps. */
+.stat {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-subtle);
+
+  & dt {
+    color: var(--color-text-secondary);
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border-default);
+}

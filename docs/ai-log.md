@@ -143,3 +143,36 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Accepted: the 12px text sits about 1px higher than in the export. Moving it only here would be a workaround.
 - Review correction: the gap below the selected bar in the export was first logged as about 3px. Measuring the pixels showed 2px, plus
   the 1px divider. The full-height bar stays, because the table row in the same export has one too.
+
+## Step 11 – restock panel
+
+- One native `<dialog>` opened with `showModal()`, for both the table and the list. The browser handles the focus trap, Esc, the
+  backdrop click (`closedby="any"`) and returning focus to the row. Only the case of a row hidden at the breakpoint needs custom code.
+- The app keeps two states: the product and whether the panel is open. The product stays set after closing, so its data remains
+  visible during the closing animation. The row highlight follows the open state and disappears as soon as closing starts.
+- Both animations are CSS only (`@starting-style`, and discrete transitions of `display` and `overlay`). No state depends on an
+  animation ending, and reduced motion is instant because the duration tokens are 0.
+- The page behind is locked with `overflow: hidden` while the panel is open. `scrollbar-gutter: stable` keeps the scrollbar's space, set
+  from JavaScript only when the page can scroll, because CSS alone cannot tell and would shift pages that already fit.
+- `closedby` has no fallback, because the brief only asks for the latest Chrome. Safari would miss the backdrop click.
+- Initial focus is on the close button, the first focusable element. Step 12 moves it to the quantity input.
+- Place reorder only closes the panel for now. Step 12 adds the form and validation.
+- Measured from the export: header and body padding 20/24, footer 16/24, stat cards 12/16 with a gap of 4. All are existing tokens.
+  The close icon uses `icon/secondary`, unlike the icon button default.
+- Correction: at 320 the label "Sold, last 4 weeks" wraps, which moved its number below the one beside it. The cards now share their rows.
+- Verified in Chrome: borders, cards and dividers match the export at 1440, and text is within about 2.5px. The 12px text is 1px higher, as
+  accepted in step 10. All ways of closing work for all three products and return focus to the row, also by keyboard. A click inside or
+  a drag from inside to outside does not close the panel. The page does not scroll by wheel, keys or simulated touch. No overflow from
+  320 to 1440. Not tested on a real phone.
+- Review correction: `flex-direction: column` was only set under `[open]`, so header, body and footer jumped side by side during the
+  closing animation. Checking the product data alone had missed this; measuring the layout on each frame showed it. It is now on the base rule.
+- Review correction: the page was first held still with `overscroll-behavior`, but dragging a visible scrollbar still moved it (5 to 138
+  at 1280 x 800). The page lock above replaces it.
+- Review correction: `<header>` and `<footer>` in a dialog count as the page's own landmarks, so the panel uses plain `<div>` elements.
+- Review correction: if the window crossed 1280 while the panel was open, the focus was lost on close. It now goes to the same product
+  in the layout that is visible. Both layouts mark their product buttons with `data-sku` for this.
+- Review correction: reopening within milliseconds of closing failed, because the late `close` event of the first dialog closed the
+  second one. That event is now ignored when the panel is open again, and Esc and the backdrop already report through `cancel`.
+- Review correction: the scrollbar space was first reserved by a media query, which shifted tall windows without a scrollbar by 15px.
+- Review correction: resizing the window while the panel was open left the scrollbar space outdated (a 15px shift on close) and could leave
+  the focused row outside the window. One resize listener, active only while the panel is open, now updates the space and keeps the row in view.

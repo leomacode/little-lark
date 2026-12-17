@@ -50,7 +50,12 @@ export function ProductsTable({ selected, onSelect }: ProductsProps) {
                 <div className={styles.product}>
                   <Thumbnail product={product} />
                   <div>
-                    <button type="button" className={`text-body-medium ${styles.button}`} onClick={() => onSelect(product)}>
+                    <button
+                      type="button"
+                      className={`text-body-medium ${styles.button}`}
+                      data-sku={product.sku}
+                      onClick={() => onSelect(product)}
+                    >
                       {product.name}
                     </button>
                     <p className={`text-caption-regular ${styles.sku}`}>SKU {product.sku}</p>

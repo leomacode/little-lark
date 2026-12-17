@@ -17,6 +17,7 @@ export function ProductsList({ selected, onSelect }: ProductsProps) {
             <button
               type="button"
               className={styles.item}
+              data-sku={product.sku}
               aria-current={product === selected || undefined}
               onClick={() => onSelect(product)}
             >

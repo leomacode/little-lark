@@ -67,6 +67,11 @@ body {
   outline: 2px solid var(--color-border-focus);
 }
 
+/* The page behind an open dialog does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Lucide icons: 20px with a 1.75px stroke at every size, as in Figma. Components only override the size. */
 :where(.lucide) {
   flex-shrink: 0;
