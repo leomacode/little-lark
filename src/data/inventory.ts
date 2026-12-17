@@ -2,7 +2,7 @@ export type Product = {
   name: string
   sku: string
   category: string
-  price: string
+  price: number
   age: string
   stock: number
   soldLast4Weeks: number
@@ -14,7 +14,7 @@ const biplane: Product = {
   name: 'Sky Hopper biplane',
   sku: 'TOY-2087',
   category: 'Toys',
-  price: '€24.95',
+  price: 24.95,
   age: '3+ years',
   stock: 54,
   soldLast4Weeks: 72,
@@ -28,7 +28,7 @@ export const products: Product[] = [
     name: 'Bedtime stories box set',
     sku: 'BOK-2210',
     category: 'Books',
-    price: '€34.50',
+    price: 34.5,
     age: '3–6 years',
     stock: 0,
     soldLast4Weeks: 30,
@@ -39,7 +39,7 @@ export const products: Product[] = [
     name: 'Rainbow stacking rings',
     sku: 'TOY-1042',
     category: 'Toys',
-    price: '€18.95',
+    price: 18.95,
     age: '6–18 months',
     stock: 4,
     soldLast4Weeks: 38,

@@ -1,0 +1,176 @@
+.table {
+  display: none;
+  table-layout: fixed;
+  width: 100%;
+  /* Separate borders count towards the cell heights, as in Figma. */
+  border-collapse: separate;
+  border-spacing: 0;
+
+  @media (min-width: 1280px) {
+    display: table;
+  }
+
+  /* The column gap is padding at the end of each cell. */
+  & :is(th, td) {
+    padding: 0 var(--space-4) 0 0;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  & :is(th, td):first-child {
+    padding-left: var(--space-5);
+  }
+
+  & :is(th, td):last-child {
+    padding-right: var(--space-2);
+  }
+
+  & thead :is(th, td) {
+    height: 42px;
+    border-top: 1px solid var(--color-border-default);
+    background: var(--color-bg-subtle);
+    color: var(--color-text-tertiary);
+  }
+
+  & tbody td {
+    color: var(--color-text-secondary);
+  }
+
+  & .price {
+    text-align: end;
+  }
+
+  & tbody .price {
+    color: var(--color-text-primary);
+  }
+}
+
+/* Column widths from docs/plan.md plus the gap. Product takes the rest. */
+.category {
+  width: calc(140px + var(--space-4));
+}
+
+.age {
+  width: calc(110px + var(--space-4));
+}
+
+.stock,
+.price {
+  width: calc(100px + var(--space-4));
+}
+
+.status {
+  width: calc(150px + var(--space-4));
+}
+
+.open {
+  width: calc(40px + var(--space-2));
+}
+
+.sorted,
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+
+  & svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.sorted {
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+
+  & svg {
+    color: var(--color-icon-primary);
+  }
+}
+
+.count {
+  gap: var(--space-1-5);
+}
+
+.outOfStock {
+  color: var(--color-text-danger);
+}
+
+.lowStock {
+  color: var(--color-text-warning);
+}
+
+.inStock {
+  color: var(--color-text-primary);
+}
+
+.row {
+  position: relative;
+  height: var(--size-row);
+  transition: background-color var(--duration-fast) var(--ease-enter);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  &:active {
+    background: var(--color-bg-muted);
+  }
+
+  &[aria-current] {
+    background: var(--color-bg-selected);
+
+    /* In the first cell: directly in the row it would count as an extra cell. */
+    & > :first-child::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--color-border-accent);
+    }
+  }
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The button covers the whole row, so the row is clickable and the focus ring goes around it. */
+.button {
+  display: block;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    /* Inside the row: outside it would cover the rows above and below. */
+    &::after {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: -2px;
+    }
+  }
+}
+
+.row:last-child .button::after {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.sku {
+  color: var(--color-text-tertiary);
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  margin-inline: auto;
+  color: var(--color-icon-secondary);
+}

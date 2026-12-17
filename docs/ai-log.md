@@ -112,3 +112,16 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   the other two.
 - Verified in Chrome at 320, 393, 480, 768, 1279, 1280 x 800, 1440 x 1024 and 1920 x 1200: no horizontal overflow, and the header
   matches the exports at 1440 and 393. The page fits 1440 x 1024 and scrolls 138px at 1280 x 800, as planned.
+
+## Step 9 – desktop products table
+
+- A real `<table>` with row headers. The product name is the button in each row, and its `::after` covers the whole row, so the row
+  is clickable and screen readers hear one button per product.
+- The focus ring is drawn just inside the row. Outside, it would cover the rows above and below and be cut off by the card.
+- The table and card take `selected` and `onSelect` as props. Until step 11 the app passes an empty `onSelect`, so a click does nothing.
+- Changed on request: prices are now numbers with one shared `formatPrice`. In step 2 they were display strings.
+- Correction: the blue bar of a selected row was first drawn on the row itself, which the browser counted as an extra cell, so all
+  columns shifted. Found in a screenshot of the selected state; it is now drawn in the first cell.
+- Correction: the low-stock "4" was 1px too high, because the warning icon set the baseline.
+- Verified in Chrome: all positions are within 1px of the export at 1440, and the selected row matches the side panel export. Clicks up to
+  the row edges, Tab, Enter and Space work. No overflow from 320 to 1920, and the table is hidden at 1279 and shown at 1280.

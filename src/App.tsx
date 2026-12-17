@@ -19,7 +19,8 @@ function App() {
           <div className={`card ${styles.chartSlot}`} />
           <BestSellerCard />
         </div>
-        <ProductsCard />
+        {/* Step 11 of docs/plan.md opens the restock panel here. */}
+        <ProductsCard onSelect={() => {}} />
       </main>
     </div>
   )

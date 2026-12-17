@@ -15,3 +15,8 @@ export function weekChange(units: number, previousUnits: number) {
   const sign = percent > 0 ? '+' : percent < 0 ? '−' : ''
   return `${sign}${Math.abs(percent)}%`
 }
+
+/** E.g. "€34.50". */
+export function formatPrice(price: number) {
+  return `€${price.toFixed(2)}`
+}
