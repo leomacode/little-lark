@@ -16,6 +16,8 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - "Units sold this week" and its change come from the weekly sales, so the summary card and the chart cannot disagree.
   The other store totals are hard-coded and are never calculated from the three products.
 - Prices are display strings, because nothing calculates with them.
+- Review fix: `weekChange(201, 200)` returned 0% instead of +1% through a floating-point error, so it now multiplies before it
+  divides. None of the supplied numbers were affected.
 
 ## Step 3 – icons, Button, Icon button, Badge, Thumbnail
 
@@ -24,6 +26,7 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Built only the variants the three screens use, plus the disabled Button from the component reference. No ghost Button.
 - Correction: measuring the components against the exports showed 18px icons in icon buttons (first built at 20px), a
   focus ring on the secondary button that was 2px too short, and the missing disabled state.
+- Review fix: `Button` accepted a `className` and silently ignored it. It is now a type error, as in `IconButton`.
 
 ## Step 4 – sidebar, app bar, page header
 
@@ -47,3 +50,33 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Correction: the invisible strip between the rotate buttons would have blocked dragging the 3D model. Found by putting a
   test canvas in the viewer; the card kept its size and the controls stayed on top.
 - Verified in Chrome at 320, 393, 480, 768, 1279, 1280 x 800, 1440 x 1024 and 1920 x 1200: no horizontal overflow.
+
+## Step 6, part A – 3D model
+
+- No `drei`: the loader comes with three.js, and the shadow and ring are a few small shapes.
+- Camera, lights and shadow were not guessed. A throwaway script fitted them to the eight supplied renders: 35° to the side, 18°
+  up, 22° field of view. All eight angles match with the same camera, which also confirmed the rotation direction.
+- The model file has three faults, corrected while loading: no normals, 12 of its 16 parts are inside out, and its colours are
+  stored as sRGB where glTF expects linear values.
+- The ring lies on the ground in the 3D scene. Figma has 48 evenly spaced dashes, so its dashes now match too (step 5 was slightly off).
+- The fallback render and the canvas use the same framing, so the model replaces the image without a shift.
+- Correction: the ring was visible twice while the model was loading.
+- Verified in Chrome: no frames drawn while idle, no layout shift, and the fallback works when the model or the 3D code fails to
+  load and when WebGL is missing. Ring and framing checked at 2x with a temporary build.
+
+## Step 6, part B – rotate and zoom
+
+- The angle and zoom live in refs, so dragging does not re-render React. State only holds whether a zoom limit is reached.
+- The 280ms turn uses the browser's own animation clock with the motion tokens, so the easing is exact and reduced motion needs
+  no extra code. The build rewrites `280ms` to `.28s`, so the token is read including its unit.
+- Quick clicks on a rotate button add up: three clicks turn 135°.
+- `touch-action: pan-y` alone would let two fingers scroll the page, so two-finger touches are blocked from scrolling.
+- Decision: 2x is a true 2x (about 1.9x in Figma), and the model moves 10px down to the middle, as in Figma.
+- Verified in Chrome with simulated mouse, wheel, trackpad, touch and keyboard input: limits, page scrolling at the limits,
+  interrupted turns, pinch to drag, reduced motion, and no frames drawn while idle. Not tested on a real phone.
+- Correction: after removing the viewer at 2x and showing it again, the camera stayed at 2x while the buttons were at 1x. Found by
+  testing the cleanup; the WebGL context, listeners and frames are released.
+- Review fixes: a failed model download no longer also reports an unhandled error, the first touch movement past the 6px threshold
+  now turns the model instead of being dropped, and the wheel also zooms while the pointer is over the viewer's buttons.
+- Review fix: after a failed load, three buttons were `disabled` but also had `aria-disabled="false"`. That attribute is now only
+  present while loading.
