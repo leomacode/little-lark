@@ -11,10 +11,10 @@ const stockStyles: Record<StockStatus, string> = {
   'In stock': styles.inStock,
 }
 
-export type ProductsTableProps = { selected?: Product; onSelect: (product: Product) => void }
+export type ProductsProps = { selected?: Product; onSelect: (product: Product) => void }
 
 /** Desktop only. Below 1280px the mobile list replaces it. */
-export function ProductsTable({ selected, onSelect }: ProductsTableProps) {
+export function ProductsTable({ selected, onSelect }: ProductsProps) {
   return (
     <table className={styles.table} aria-label="Products">
       <thead className="text-caption-medium">

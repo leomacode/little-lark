@@ -178,6 +178,7 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | Mobile KPI cards in a row share the height of the taller card (Figma: 132 beside 150) | Intentional: tidier row |
 | Mobile KPI labels all centred on their icons (Figma centres only "Sold this week") | Consistent alignment |
 | The ring may be partly visible at 2x (absent in the 2x references) | It is part of the 3D scene and zooms with the model |
+| The blue bar of a selected mobile list item fills the full height (Figma: stops 2px above the divider) | Consistent with the desktop table row |
 | Status bars and ring recreated in code instead of exported | Simple shapes; trade-off: matched by measurement |
 | W48 tooltip closed on load (shown in screen 01) | It is a hover/focus state |
 | Document scrolls with a sticky sidebar instead of a scrolling main area | Same appearance, native touch and keyboard scrolling, no nested scroll container competing with the 3D viewer's wheel zoom |

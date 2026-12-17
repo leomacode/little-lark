@@ -61,12 +61,3 @@
     box-shadow: var(--elevation-card);
   }
 }
-
-.slot {
-  height: 274px;
-  border-top: 1px solid var(--color-border-default);
-
-  @media (min-width: 1280px) {
-    display: none;
-  }
-}

@@ -125,3 +125,21 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Correction: the low-stock "4" was 1px too high, because the warning icon set the baseline.
 - Verified in Chrome: all positions are within 1px of the export at 1440, and the selected row matches the side panel export. Clicks up to
   the row edges, Tab, Enter and Space work. No overflow from 320 to 1920, and the table is hidden at 1279 and shown at 1280.
+
+## Step 10 – mobile products list
+
+- A list with one button per product. The button holds the whole row, so no covering layer is needed as in the table. It uses the same
+  props, data, `getStatus` and `formatPrice` as the table.
+- Correction: the product details and the stock count were first 13px. Comparing text widths with the export showed they are 12px
+  (Caption/Regular).
+- Correction: rounding the last row for its focus ring bent its bottom border. The corners are now rounded only while it has focus.
+- The blue bar of a selected item fills the full height, like the table. In the component export it stops 2px above the
+  divider. Recorded as a deviation in plan.md.
+- Verified in Chrome: rows are 91px and the card 398px, as in Figma, and positions are within about 1px of the export at 393. No
+  overflow or wrapping from 320 to 1279, and the table replaces the list at 1280. Simulated taps up to the row edges, Tab, Enter
+  and Space work, and a swipe that starts on a row scrolls without selecting it. Not tested on a real phone.
+- Selection was tested with a temporary `onSelect` outside the project; the app still passes an empty one until step 11.
+- Review fix: the props type shared by the card, table and list is now called `ProductsProps` instead of `ProductsTableProps`.
+- Accepted: the 12px text sits about 1px higher than in the export. Moving it only here would be a workaround.
+- Review correction: the gap below the selected bar in the export was first logged as about 3px. Measuring the pixels showed 2px, plus
+  the 1px divider. The full-height bar stays, because the table row in the same export has one too.

@@ -1,0 +1,84 @@
+.list {
+  border-top: 1px solid var(--color-border-default);
+
+  @media (min-width: 1280px) {
+    display: none;
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  &:active {
+    background: var(--color-bg-muted);
+  }
+
+  &[aria-current] {
+    background: var(--color-bg-selected);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--color-border-accent);
+    }
+  }
+
+  /* Inside the item: outside it would cover the items above and below. */
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* The focus ring follows the card's corners. */
+.list > :last-child .item:focus-visible {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.details {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  margin-top: var(--space-0-5);
+  color: var(--color-text-tertiary);
+}
+
+.stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1-5);
+}
+
+.lowStock {
+  color: var(--color-text-warning);
+}
+
+.inStock {
+  color: var(--color-text-secondary);
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--color-icon-secondary);
+}

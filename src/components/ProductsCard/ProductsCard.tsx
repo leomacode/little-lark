@@ -1,9 +1,10 @@
-import { ProductsTable, type ProductsTableProps } from '../ProductsTable/ProductsTable'
+import { ProductsList } from '../ProductsList/ProductsList'
+import { ProductsTable, type ProductsProps } from '../ProductsTable/ProductsTable'
 import styles from './ProductsCard.module.css'
 
 const filters = ['All', 'Low stock', 'Out of stock']
 
-export function ProductsCard(props: ProductsTableProps) {
+export function ProductsCard(props: ProductsProps) {
   return (
     <article className={`card ${styles.card}`}>
       <header className={styles.header}>
@@ -35,9 +36,7 @@ export function ProductsCard(props: ProductsTableProps) {
       </header>
 
       <ProductsTable {...props} />
-
-      {/* Empty slot for the mobile list, step 10 of docs/plan.md. */}
-      <div className={styles.slot} />
+      <ProductsList {...props} />
     </article>
   )
 }
