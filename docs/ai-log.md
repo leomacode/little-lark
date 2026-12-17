@@ -35,3 +35,15 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   readers but stay focusable, and those nav items no longer have a link destination.
 - Verified in Chrome: no horizontal overflow from 320 to 1440px, layout switch at 1280, tab order and focus rings. With
   placeholder rows at the planned heights, the page is exactly 1024 high.
+
+## Step 5 – best seller card
+
+- The dashed ring is not part of the render or the 3D model, so it is drawn as an inline SVG and measured from the export.
+- The render is 240px on both screens. In the 380px chart row (1280 x 800) the render and ring shrink to 200px, so the wheels
+  stay clear of the "Drag to rotate" label.
+- The chart row height follows the window height between 380 and 466 in CSS, without JavaScript.
+- Until step 6 the viewer buttons look enabled but are marked as disabled for screen readers. Zoom-out is really disabled at 1x.
+- Correction: a pixel comparison showed the ring was almost 1px too large on each side.
+- Correction: the invisible strip between the rotate buttons would have blocked dragging the 3D model. Found by putting a
+  test canvas in the viewer; the card kept its size and the controls stayed on top.
+- Verified in Chrome at 320, 393, 480, 768, 1279, 1280 x 800, 1440 x 1024 and 1920 x 1200: no horizontal overflow.

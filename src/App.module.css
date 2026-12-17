@@ -18,3 +18,23 @@
     padding-inline: var(--space-5);
   }
 }
+
+.chartRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  /* 558px is everything else on the page. The row shrinks to 380px before the page starts to scroll. */
+  @media (min-width: 1280px) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    height: clamp(380px, 100dvh - 558px, 466px);
+  }
+}
+
+.chartSlot {
+  height: 268px;
+
+  @media (min-width: 1280px) {
+    height: auto;
+  }
+}
