@@ -1,0 +1,47 @@
+.button {
+  height: var(--size-control);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.primary {
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--color-bg-accent-hover);
+    }
+  }
+
+  &:active:enabled {
+    background: var(--color-bg-accent-pressed);
+  }
+}
+
+.secondary {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  &:active:enabled {
+    background: var(--color-bg-muted);
+  }
+
+  /* The focus ring replaces the border, as in the reference. */
+  &:focus-visible {
+    border-color: transparent;
+  }
+}

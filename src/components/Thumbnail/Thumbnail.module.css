@@ -1,0 +1,28 @@
+.thumbnail {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+}
+
+.large {
+  width: 44px;
+  height: 44px;
+}
+
+.teal {
+  background: var(--color-bg-info-subtle);
+  color: var(--color-text-info);
+}
+
+.blue {
+  background: var(--color-bg-accent-subtle);
+  color: var(--color-text-accent);
+}
+
+.green {
+  background: var(--color-bg-success-subtle);
+  color: var(--color-text-success);
+}

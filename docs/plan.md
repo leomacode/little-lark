@@ -50,7 +50,7 @@ including colours and shadows, are in `design-specs.md`.
 - Dashed ring at 1x: ellipse of about 236 x 50, 5 dash and 5 gap, `border/accent` at 50% opacity. Arrowhead on
   the right, pointing down, `border/accent` at 80%.
 - The 2x references show the ground shadow but no ring. The model in them is about 1.9 times its 1x size.
-- A disabled zoom button has 40% opacity.
+- A disabled zoom button has 40% opacity; a disabled Button 45%.
 
 ### Component details
 
@@ -86,12 +86,13 @@ including colours and shadows, are in `design-specs.md`.
 Figma component names (`Icon/<name>`) and shapes strongly match Lucide. Verified from the Figma Components page:
 reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"), default colour `icon/primary`.
 
-- Use `lucide-react` with named imports, `size={20}` and `strokeWidth={1.75}`. No icon SVG exports needed.
-- Render one icon with and without `absoluteStrokeWidth`, compare both against `docs/figma/components.png` and
-  use the closer match. Result: **to be recorded here in step 3**.
+- Use `lucide-react` with named imports. No icon SVG exports needed.
+- The 1.75 stroke does not scale with the icon: in the step 3 comparison of all 32 icons, the absolute stroke matched
+  the export and the default one was about 17% too light. Size and stroke are set once in `global.css`, not per icon.
+- `lucide-react` is pinned to 0.525.0. Version 1.x redrew some icons, including menu and smile; 0.525.0 has the Figma shapes.
 - Map older Figma names to current `lucide-react` names (e.g. help-circle → `CircleHelp`, alert-triangle →
   `TriangleAlert`, bar-chart → the matching chart icon). Compare each shape against `components.png` before choosing.
-- Match component-specific icon sizes where they differ from 20 (check the exports).
+- Match component-specific icon sizes where they differ from 20 (check the exports). Icon buttons: 18.
 - Colour with `currentColor` and semantic tokens; never hard-coded colours.
 - Decorative icons get `aria-hidden="true"`. Icon-only buttons get an accessible name.
 - No icon wrapper component or registry; import icons where they are used.

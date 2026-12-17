@@ -66,3 +66,15 @@ body {
 :where(:focus-visible) {
   outline: 2px solid var(--color-border-focus);
 }
+
+/* Lucide icons: 20px with a 1.75px stroke at every size, as in Figma. Components only override the size. */
+:where(.lucide) {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75px;
+}
+
+:where(.lucide *) {
+  vector-effect: non-scaling-stroke;
+}

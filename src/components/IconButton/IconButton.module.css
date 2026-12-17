@@ -1,0 +1,37 @@
+.button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-primary);
+  transition:
+    background-color var(--duration-fast) var(--ease-enter),
+    opacity var(--duration-fast) var(--ease-enter);
+
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  &:active:enabled {
+    background: var(--color-bg-muted);
+  }
+
+  &:focus-visible {
+    border-color: transparent;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+}

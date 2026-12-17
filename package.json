@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/lato": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "lucide-react": "0.525.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
