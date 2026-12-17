@@ -157,7 +157,15 @@ Figma has no Pressed variants, and no Focus variants for nav items and rows. Der
 | Focus | One shared ring on every control, taken from the Button Focus variant. |
 | Reduced motion | No slides or smooth rotation; state changes are immediate. |
 
-The exact token per component and any `color-mix()` ratio are added here in step 1, for review, using the colours in `design-specs.md`.
+Derived implementation decision, not Figma tokens:
+
+| Component | Hover | Pressed |
+| --- | --- | --- |
+| Primary button | `bg/accent-hover` | `--color-bg-accent-pressed`: 85% `bg/accent-hover` (#1D4ED8) + 15% `text/primary` (#16161F), mixed in sRGB, about #1C46BC |
+| Secondary button, icon button, select, filter tab, inactive nav item, table row, list item | `bg/hover` | `bg/muted` |
+| Active nav item, selected row | `bg/selected` | `bg/selected`, unchanged |
+
+Focus ring: 2px solid `border/focus`, directly outside the control.
 
 - Inactive nav items and filter tabs have hover and focus states but no action.
 - Inventory has `aria-current="page"`.

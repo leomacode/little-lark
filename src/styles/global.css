@@ -1,0 +1,68 @@
+/* Reset. :where() keeps specificity at zero, so any component class overrides it. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(*) {
+  margin: 0;
+}
+
+:where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where(h1, h2, h3, h4, th, button, input, select) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+:where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:where(:disabled) {
+  cursor: not-allowed;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(img, svg, canvas) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+:where(th) {
+  text-align: start;
+}
+
+/* Base */
+:root {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared focus ring, from the Button Focus variant in docs/figma/components.png. */
+:where(:focus-visible) {
+  outline: 2px solid var(--color-border-focus);
+}

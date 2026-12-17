@@ -1,7 +1,7 @@
 function App() {
   return (
     <main>
-      <h1>Little Lark</h1>
+      <h1 className="text-heading-page">Little Lark</h1>
     </main>
   )
 }

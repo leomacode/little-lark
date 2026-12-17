@@ -1,0 +1,213 @@
+/* Design tokens. Source: docs/design-specs.md. Components use semantic tokens, never primitives. */
+:root {
+  /* Primitive colours */
+  --gray-0: #ffffff;
+  --gray-25: #fbfbfd;
+  --gray-50: #f6f6fa;
+  --gray-100: #eeeef4;
+  --gray-200: #e2e2eb;
+  --gray-300: #cbcbd8;
+  --gray-400: #8f8fa3;
+  --gray-500: #686880;
+  --gray-600: #4c4c62;
+  --gray-700: #36364a;
+  --gray-900: #16161f;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --teal-100: #ccfbf1;
+  --teal-700: #0f766e;
+  --green-50: #ecfdf3;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --amber-50: #fff7e6;
+  --amber-500: #f59e0b;
+  --amber-700: #b45309;
+  --red-50: #fef2f2;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --sun-300: #ffd54a;
+
+  /* Background */
+  --color-bg-page: var(--gray-50);
+  --color-bg-surface: var(--gray-0);
+  --color-bg-subtle: var(--gray-25);
+  --color-bg-muted: var(--gray-100);
+  --color-bg-hover: var(--gray-50);
+  --color-bg-selected: var(--blue-50);
+  --color-bg-accent: var(--blue-600);
+  --color-bg-accent-hover: var(--blue-700);
+  --color-bg-accent-subtle: var(--blue-50);
+  --color-bg-info-subtle: var(--teal-100);
+  --color-bg-success-subtle: var(--green-50);
+  --color-bg-warning-subtle: var(--amber-50);
+  --color-bg-danger-subtle: var(--red-50);
+  --color-bg-inverse: var(--gray-900);
+  --color-bg-scrim: rgba(22, 22, 31, 0.32);
+  --color-bg-highlight: var(--sun-300);
+
+  /* Text */
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-600);
+  --color-text-tertiary: var(--gray-500);
+  --color-text-disabled: var(--gray-400);
+  --color-text-on-accent: var(--gray-0);
+  --color-text-inverse: var(--gray-0);
+  --color-text-accent: var(--blue-700);
+  --color-text-info: var(--teal-700);
+  --color-text-success: var(--green-700);
+  --color-text-warning: var(--amber-700);
+  --color-text-danger: var(--red-700);
+
+  /* Icon */
+  --color-icon-primary: var(--gray-700);
+  --color-icon-secondary: var(--gray-500);
+  --color-icon-accent: var(--blue-600);
+  --color-icon-on-accent: var(--gray-0);
+  --color-icon-warning: var(--amber-700);
+  --color-icon-danger: var(--red-700);
+  --color-icon-on-highlight: var(--gray-900);
+
+  /* Border */
+  --color-border-default: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-border-control: var(--gray-400);
+  --color-border-focus: var(--blue-500);
+  --color-border-accent: var(--blue-600);
+  --color-border-danger: var(--red-600);
+
+  /* Chart */
+  --color-chart-line: var(--blue-600);
+  --color-chart-area: var(--blue-50);
+  --color-chart-average: var(--gray-500);
+  --color-chart-grid: var(--gray-100);
+  --color-chart-axis: var(--gray-200);
+
+  /* Status */
+  --color-status-success: var(--green-600);
+  --color-status-warning: var(--amber-500);
+  --color-status-danger: var(--red-600);
+
+  /* Effect */
+  --color-effect-shadow: rgba(22, 22, 31, 0.08);
+
+  /* Derived, not a Figma token: pressed primary button. See "Interaction states" in docs/plan.md. */
+  --color-bg-accent-pressed: color-mix(in srgb, var(--color-bg-accent-hover) 85%, var(--color-text-primary));
+
+  /* Font families */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Size */
+  --size-control: 36px;
+  --size-row: 52px;
+  --size-sidebar: 232px;
+  --size-panel: 440px;
+
+  /* Duration */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 280ms;
+
+  /* Easing */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Elevation */
+  --elevation-card:
+    0 1px 3px 0 var(--color-effect-shadow), 0 1px 2px 0 var(--color-effect-shadow);
+  --elevation-popover:
+    0 2px 6px -2px var(--color-effect-shadow),
+    0 8px 24px -6px var(--color-effect-shadow);
+  --elevation-panel:
+    0 4px 12px -4px var(--color-effect-shadow),
+    0 16px 48px -12px var(--color-effect-shadow);
+}
+
+/* All motion uses the duration tokens, so zeroing them makes every transition instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* Type styles, named after the Figma styles. Complete styles, so they are classes rather than separate tokens. */
+.text-heading-page {
+  font: 600 24px/32px var(--font-heading);
+  letter-spacing: 0;
+}
+
+.text-heading-panel {
+  font: 600 18px/26px var(--font-heading);
+  letter-spacing: 0;
+}
+
+.text-heading-card {
+  font: 600 16px/24px var(--font-heading);
+  letter-spacing: 0;
+}
+
+.text-metric-large {
+  font: 700 28px/36px var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+body,
+.text-body-regular {
+  font: 400 14px/20px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-body-medium {
+  font: 700 14px/20px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-small-regular {
+  font: 400 13px/18px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-small-medium {
+  font: 700 13px/18px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-caption-regular {
+  font: 400 12px/16px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-caption-medium {
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0;
+}
+
+.text-overline {
+  font: 700 11px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
