@@ -63,7 +63,7 @@ including colours and shadows, are in `design-specs.md`.
 
 ### Layout
 
-- The sidebar stays fixed on desktop; only the main area scrolls, and only when needed.
+- The sidebar stays in place on desktop while the document scrolls, and only when needed (see Deviations).
 - Everything except the chart row takes 534 of the main area's height. At 1280 x 800 the main area is
   776 high, so a chart row that avoids all scrolling would be 242. That is too small for the viewer.
 - The 380 minimum applies to the whole chart row (both cards). The 3D area fills the height left in its card.
@@ -180,6 +180,7 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | The ring may be partly visible at 2x (absent in the 2x references) | It is part of the 3D scene and zooms with the model |
 | Status bars and ring recreated in code instead of exported | Simple shapes; trade-off: matched by measurement |
 | W48 tooltip closed on load (shown in screen 01) | It is a hover/focus state |
+| Document scrolls with a sticky sidebar instead of a scrolling main area | Same appearance, native touch and keyboard scrolling, no nested scroll container competing with the 3D viewer's wheel zoom |
 | Shorter chart row and possible scrolling at 1280 x 800 | Keeps the viewer usable |
 | Added pressed and focus states | Required by the brief, missing in Figma |
 | Added viewer loading and failure states | Missing in Figma |

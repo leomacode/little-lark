@@ -24,3 +24,14 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Built only the variants the three screens use, plus the disabled Button from the component reference. No ghost Button.
 - Correction: measuring the components against the exports showed 18px icons in icon buttons (first built at 20px), a
   focus ring on the secondary button that was 2px too short, and the missing disabled state.
+
+## Step 4 – sidebar, app bar, page header
+
+- The sidebar and app bar are both rendered and switched with CSS, so no JavaScript checks the screen width.
+- Assumed that the "7" beside Inventory is the number of low-stock products. Screen readers hear "7 low stock".
+- Correction: comparing with the export showed the subtitle is 13px (first built at 14px) and the navigation was 2px too high.
+- Review fixes: a scrolling main area was tried, but Page Down did nothing until it had focus, so the document scrolls with a
+  sticky sidebar (approved deviation). The menu button and the nav items without a page are now marked as disabled for screen
+  readers but stay focusable, and those nav items no longer have a link destination.
+- Verified in Chrome: no horizontal overflow from 320 to 1440px, layout switch at 1280, tab order and focus rings. With
+  placeholder rows at the planned heights, the page is exactly 1024 high.

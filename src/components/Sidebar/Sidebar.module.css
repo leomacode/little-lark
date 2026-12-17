@@ -1,0 +1,133 @@
+.sidebar {
+  display: none;
+
+  @media (min-width: 1280px) {
+    position: sticky;
+    top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 2 * var(--space-3));
+    padding: var(--space-3);
+    overflow-y: auto;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-surface);
+  }
+}
+
+.brand,
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand {
+  padding: var(--space-1) var(--space-2);
+}
+
+.secondary {
+  color: var(--color-text-tertiary);
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-6);
+}
+
+.label {
+  padding: var(--space-0-5) var(--space-3) var(--space-2);
+  color: var(--color-text-tertiary);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-0-5);
+}
+
+.bottom {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--size-control);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-enter),
+    color var(--duration-fast) var(--ease-enter);
+
+  & svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-icon-secondary);
+  }
+
+  /* The desktop reference uses a darker icon here than the component default. */
+  & .overviewIcon {
+    color: var(--color-icon-primary);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &:active {
+    background: var(--color-bg-muted);
+  }
+
+  &[aria-disabled] {
+    cursor: default;
+  }
+
+  &[aria-current='page'] {
+    background: var(--color-bg-selected);
+    color: var(--color-text-accent);
+
+    & svg {
+      color: var(--color-icon-accent);
+    }
+  }
+}
+
+.count {
+  margin-left: auto;
+  padding: var(--space-0-5) var(--space-1-5);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.user {
+  margin-top: var(--space-0-5);
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-accent-subtle);
+  color: var(--color-text-accent);
+}
+
+.more {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--color-icon-secondary);
+}

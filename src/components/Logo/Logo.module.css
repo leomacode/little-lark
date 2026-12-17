@@ -1,0 +1,25 @@
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-highlight);
+  color: var(--color-icon-on-highlight);
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (min-width: 1280px) {
+    width: 32px;
+    height: 32px;
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
