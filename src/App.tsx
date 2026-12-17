@@ -3,6 +3,7 @@ import { AppBar } from './components/AppBar/AppBar'
 import { BestSellerCard } from './components/BestSellerCard/BestSellerCard'
 import { KpiCards } from './components/KpiCards/KpiCards'
 import { PageHeader } from './components/PageHeader/PageHeader'
+import { ProductsCard } from './components/ProductsCard/ProductsCard'
 import { Sidebar } from './components/Sidebar/Sidebar'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <div className={`card ${styles.chartSlot}`} />
           <BestSellerCard />
         </div>
+        <ProductsCard />
       </main>
     </div>
   )

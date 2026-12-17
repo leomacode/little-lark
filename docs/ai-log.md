@@ -99,3 +99,16 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - The cards are a description list, so screen readers connect each label with its number and note.
 - Verified in Chrome: positions, icon and tint colours match the exports at 1440 and 393. No overflow from 320 to 1920, and rows
   keep equal heights at 320 with much longer text.
+
+## Step 8 – products card: header and filters
+
+- The filters are a labelled group of buttons, not tabs, because they do not switch panels. All is marked as pressed. All three
+  use `aria-disabled`: they stay focusable and keep their interaction states, and screen readers announce them as unavailable.
+- The references show only a selected and an unselected filter. Hover, pressed and focus follow the approved table in plan.md.
+  The pressed colour equals the track colour, so pressing a filter only removes its hover background.
+- Filters share the width equally on mobile and have no side padding there, so "Out of stock" still fits at 320.
+- Correction: All first had a pointer cursor, although clicking it does nothing.
+- Correction after review: All was first exposed as an enabled button, although it has no action. It now uses `aria-disabled` like
+  the other two.
+- Verified in Chrome at 320, 393, 480, 768, 1279, 1280 x 800, 1440 x 1024 and 1920 x 1200: no horizontal overflow, and the header
+  matches the exports at 1440 and 393. The page fits 1440 x 1024 and scrolls 138px at 1280 x 800, as planned.
