@@ -47,7 +47,7 @@ Scored on: fidelity, responsiveness, polish (microinteractions) and thinking (RE
 - Status: stock 0 = Out of stock, 1–10 = Low stock, otherwise In stock.
 - Summary cards (store totals, NOT calculated from the 3 products):
   128 products (across 4 categories) · 7 low stock · 3 out of stock · 412 sold this week (+8% vs last week).
-- Chart W43–W48: 274, 322, 348, 336, 381, 412. Average line: 346.
+- Chart W43–W48: 274, 322, 348, 336, 381, 412. Average line: 346, calculated from these values (345.5, rounded).
 - Best seller: Sky Hopper biplane, 18 sold this week, model src/assets/toy-biplane.glb.
 - "About N a week" = Math.round(sold over 4 weeks / 4).
   Confirmed: the side panel export shows "About 10 a week" for the rings.
@@ -96,6 +96,7 @@ Scored on: fidelity, responsiveness, polish (microinteractions) and thinking (RE
 #### Tooltip
 
 - On every point. Closed on load; opens on hover (desktop), keyboard focus or tap (mobile).
+- Close on pointer leave, blur, Esc, an outside tap or a second tap on the same point.
 - Line 1: "Week 48 · 23–29 Nov".
 - Line 2: "412 units sold · +8%", the rounded change from the previous week.
 - W43 has no previous week: show units only, omitting the separator and %.

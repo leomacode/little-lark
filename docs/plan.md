@@ -1,7 +1,7 @@
 # Little Lark – plan
 
 Status: **approved. Implementation starts only when Leo says go.** Requirements live in `brief.md`; this file holds the verified
-Figma findings, decisions and build order.
+Figma findings, decisions and build order. Approved deviations listed here win over the Figma exports.
 
 ## Inputs still needed
 
@@ -79,6 +79,7 @@ including colours and shadows, are in `design-specs.md`.
 
 - Playfair Display and Lato, hosted locally through `@fontsource/playfair-display` and `@fontsource/lato`.
 - Import only the weights used in Figma: Playfair Display 600, Lato 400 and 700. No external font CDN.
+- Import `@fontsource/playfair-display/latin-600.css`, `@fontsource/lato/latin-400.css` and `@fontsource/lato/latin-700.css`.
 
 ### Icons
 
@@ -112,7 +113,7 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 - Native `<select>` using Chrome's customisable styling (`appearance: base-select`). If that gets
   complicated, use the standard native select.
 - Test the Esc order with the dropdown open in Chrome.
-- Quantity: whole numbers, minimum 1, no maximum. Invalid values show the Error variant with
+- Quantity: digits only, minimum 1, no maximum. Invalid values show the Error variant with
   "Enter a whole number of 1 or more." and block submit.
 
 ### Products
@@ -124,7 +125,7 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 
 - Model and fallback image are imported from `src/assets`; the model uses `?url`.
 - Loaded lazily, so three.js does not delay the dashboard.
-- Loading: 0° render. Failure: the same render, the message "3D view unavailable" and all viewer controls disabled.
+- Loading: 0° render. Failure (including no WebGL): the same render, the message "3D view unavailable" and all viewer controls disabled.
 - A zoom button at its limit uses the grey state from the design.
 - Zoom buttons change zoom by 0.25x per click. Buttons, scroll and pinch share the same 1x–2x limits.
 - Scroll over the viewer zooms first. Once the limit in that scroll direction is reached, the page scrolls.
@@ -156,7 +157,7 @@ Figma has no Pressed variants, and no Focus variants for nav items and rows. Der
 | Focus | One shared ring on every control, taken from the Button Focus variant. |
 | Reduced motion | No slides or smooth rotation; state changes are immediate. |
 
-The exact token per component is added here in step 1, for review, using the colours in `design-specs.md`.
+The exact token per component and any `color-mix()` ratio are added here in step 1, for review, using the colours in `design-specs.md`.
 
 - Inactive nav items and filter tabs have hover and focus states but no action.
 - Inventory has `aria-current="page"`.
@@ -190,19 +191,21 @@ Approved dependencies, installed only in the step that needs them:
 
 - Step 1: `@fontsource/playfair-display`, `@fontsource/lato`.
 - Step 3: `lucide-react`.
-- Step 6: `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`.
+- Step 6: `three`, `@react-three/fiber`, `@types/three`; `@react-three/drei` only if needed.
 
 ## Build order
 
 Each step covers desktop and mobile, ends with build, lint and a visual check, then stops for review.
 After each step, add the task report's point 6 (AI decisions and corrections) to docs/ai-log.md.
 
-1. Tokens, fonts and global styles; remove the Vite demo (the build fails until then, because its images were deleted).
+1. Tokens, fonts and global styles; replace the remaining Vite template styles.
 2. Data and shared functions.
 3. Icons, Button, Icon button, Badge, Product thumbnail.
 4. Page shell: sidebar, app bar, page header.
 5. Best seller card with the static render, checked at card heights 466 and 380 and on mobile.
 6. 3D viewer: model, rotate, zoom, gestures, loading, failure. Early because it carries the greatest technical risk.
+   Use `frameloop="demand"`. Request a redraw on drag, zoom and each animation frame until the turn ends.
+   Keep the drag angle in a ref. Install `@react-three/drei` only if the ground shadow needs it.
    - 6b. Production check. Leo commits and pushes; Vercel deploys on push. Once the deployment has finished, Leo gives the
      production URL. Then verify the production app, GLB loading, asset paths and the browser console.
      Claude never triggers a deployment.
@@ -211,17 +214,29 @@ After each step, add the task report's point 6 (AI decisions and corrections) to
 9. Desktop table.
 10. Mobile list.
 11. Restock panel: open, close, focus, animation.
-12. Restock form: quantity, supplier, validation.
-13. Chart: axes, line, area, average. Then check the full dashboard at 1280 x 800, including tighter gaps.
-14. Chart tooltips.
-15. Final check at 320, 393, 480, 768, 1280 x 800 and 1440 x 1024; README.
+12. Restock form: quantity, supplier, validation. Empty, decimal or exponent input (`1e3`) is invalid. Show the error
+    on submit, then validate on each edit until corrected.
+13. Chart: axes, line, area, average (`Math.round` over the weekly data: 345.5 → 346). Then check the full dashboard at 1280 x 800, including tighter gaps.
+14. Chart tooltips. Verify opening and dismissal for each input method in `brief.md`.
+15. Final check at 320, 393, 480, 768, 1279, 1280 x 800 and 1440 x 1024; acceptance checklist; README.
+
+### Acceptance checklist
+
+On top of the verification checklist in `design-specs.md`:
+
+- [ ] `npm ci` succeeds on a fresh clone.
+- [ ] Production loads the GLB and images without console errors.
+- [ ] The layout switches cleanly between 1279 and 1280.
+- [ ] The whole app works by keyboard; focus returns to the selected product when the panel closes.
+- [ ] The viewer stops rendering when idle; loading and failure states work.
+- [ ] Vertical swipes over the viewer scroll the page.
+- [ ] README covers everything listed under Deliverables in `brief.md`.
 
 ## Schedule
 
 - Thu 17 Dec: steps 1–6b (foundation, components, shell, 3D viewer, first production check)
-- Fri 18 Dec: steps 7–12 (KPI cards, products, table, list, restock panel and form). Internal deadline: everything works.
-- Sat 19 Dec: steps 13–14 (chart, tooltips, 1280 x 800 check), then polish
-- Sun 20 Dec: step 15 (final widths check, README), fresh install with npm ci
-- Mon 21 Dec: final check, send before 12:00
+- Fri 18 Dec: steps 7–14 (KPI cards, products, restock panel, chart, tooltips). Feature complete.
+- Sat 19 Dec: step 15 (final widths check) and polish
+- Sun 20 Dec: README, fresh install with npm ci, delivery
 
 Deadline: Monday 21 December, afternoon.
