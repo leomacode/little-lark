@@ -4,10 +4,10 @@
 
 - Figma file (reference only): https://www.figma.com/design/T4VtPva9v2Lcjm2czgZTnh/Children-s-Store-Inventory-%E2%80%93-FE-Assignment--Copy-?node-id=1-2
 - Assignment requirements: docs/brief.md. Approved plan: docs/plan.md.
-- Design references: docs/design-specs.md (tokens) and docs/figma/ (screen and component exports).
+- Design references: docs/design-specs.md (tokens) and docs/figma/ (screen, component and designer-note exports).
 - Don't call Figma MCP or open Figma in Chrome unless I explicitly allow it.
 - Use the exact tokens, typography, spacing, assets and component states from these references.
-- Do not invent missing design tokens or undocumented requirements. Use the exported references for
+- Do not invent design tokens or undocumented requirements. Use the exported references for
   visual comparison and layout refinement. Ask me when a missing specification materially affects
   fidelity or behaviour, or when references conflict.
 - Reuse supplied and previously exported assets. Do not replace them with approximations or generated images.
@@ -15,7 +15,7 @@
 ## Stack
 
 - Vite, React, strict TypeScript and CSS Modules; CSS custom properties for design tokens.
-- React Three Fiber + drei for the 3D viewer. Hand-built SVG chart.
+- React Three Fiber for the 3D viewer (drei only if step 6 needs it). Hand-built SVG chart.
 - lucide-react for standard icons: reference size 20px, stroke 1.75 (stroke setting decided in docs/plan.md).
   Verify rendered appearance and component-specific sizes against the exports.
   Custom graphics: recreate only those approved in docs/plan.md, matched to the exports. Ask about any other unmatched icon.
@@ -34,8 +34,8 @@
 ## Responsive development
 
 - Mobile-first CSS with min-width media queries; 1280px is the desktop breakpoint.
-- Check both the desktop and mobile references before implementing a responsive component.
-- Build and verify both layouts of each component before moving to the next.
+- Check both the desktop and mobile references before implementing a responsive component,
+  and build and verify both layouts before moving on.
 - Prefer fluid Grid and Flexbox layouts. Avoid unnecessary fixed dimensions and absolute positioning.
 - Desktop table and mobile list are separate presentational components sharing the same data and logic.
 - Avoid JavaScript viewport detection when CSS can handle the layout.
@@ -47,7 +47,6 @@
 - Keep the architecture simple and appropriate for a small application.
 - Strict TypeScript without unnecessary any or type assertions.
 - Keep state local unless it genuinely needs to be shared. Derive values instead of duplicating state.
-- Reuse existing components, tokens and shared logic.
 - Keep design tokens in src/styles/tokens.css as the single source of truth. Never duplicate token values in component styles.
 - Avoid premature abstractions, unnecessary memoisation and global state management.
 - Prefer readable code over clever code. Comment non-obvious decisions only.
@@ -61,27 +60,51 @@
 - Respect prefers-reduced-motion in CSS and JavaScript-driven animations.
 - Verify touch interactions for mobile components.
 
-## Workflow
+## Step workflow
 
-- Before starting a task, check existing uncommitted changes. Preserve my changes and never revert unrelated work.
-- Read the full references for context, but implement one component or bounded task at a time.
-- Explain the approach before significant architectural changes.
-- Reuse the verified specs in docs/ instead of re-deriving them.
-- Do not modify unrelated files or refactor working components without approval.
-- Run npm run build and npm run lint after each completed task.
-- Screenshots of the locally running app and browser-based visual checks are allowed.
-  Do not create an automated test suite.
-- Never commit, push or deploy. I do that myself.
+- Before starting, check existing uncommitted changes. Preserve my changes and never revert unrelated work.
+- Read the full references for context, but implement only the requested step of docs/plan.md
+  and satisfy all its applicable acceptance criteria.
+- Reuse existing components, tokens, assets, types, shared logic and the verified specs in docs/.
+  No speculative abstractions or later-step functionality.
+- Explain the approach before significant architectural changes. Don't modify unrelated files
+  or refactor working components without approval.
+
+### Design fidelity
+
+- Follow verified specifications and approved deviations.
+- For missing visual measurements, determine the PNG export scale from the corresponding
+  reference frame before measuring.
+- Use existing tokens only when they match the reference. Preserve verified off-scale values directly.
+- Report inferred measurements and off-scale values. Estimate missing visual properties;
+  ask about missing functional requirements.
+
+### Verification
+
+- Run npm run build and npm run lint.
+- Verify every applicable acceptance criterion.
+- Where applicable, check desktop and mobile against the local exports, interaction states,
+  boundary conditions, keyboard accessibility, reduced motion and regressions in earlier steps.
+- Fix issues introduced by this step and repeat the affected checks.
+- Distinguish verified from unverified results. Never claim visual verification from code inspection alone.
+- Screenshots of the locally running app and browser checks are allowed. Do not create an automated test suite.
+
+### Documentation
+
+- Append a concise entry to docs/ai-log.md covering meaningful decisions, corrections,
+  trade-offs and verification results.
+- Update docs/plan.md only when the step explicitly requires recording a decision or result.
 
 ## Task completion
 
-At the end of each task, report briefly:
+Report concisely, with evidence:
 
 1. What was implemented.
 2. Files changed.
-3. Build and lint results.
-4. Assumptions, limitations or deviations from the references.
-5. What I should manually verify.
-6. Significant AI-assisted decisions, corrections or trade-offs worth recording for the README.
+3. Acceptance criteria: pass / fail / not verified.
+4. Build, lint and browser results.
+5. Assumptions, inferred measurements, off-scale values, deviations and limitations.
+6. Remaining manual checks.
+7. AI-assisted decisions or corrections worth mentioning in the README.
 
-Stop after the requested task. Wait for my review before starting the next one.
+Stop for my review. Never start the next step, commit, push or deploy. I do that myself.
