@@ -10,3 +10,9 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   `font` shorthand.
 - Reduced motion sets the duration tokens to 0ms, so components need no media query of their own.
 - Pressed primary button: no darker blue exists, so it is 85% `bg/accent-hover` + 15% `text/primary`. Derived, not from Figma.
+
+## Step 2 – data and shared functions
+
+- "Units sold this week" and its change come from the weekly sales, so the summary card and the chart cannot disagree.
+  The other store totals are hard-coded and are never calculated from the three products.
+- Prices are display strings, because nothing calculates with them.
