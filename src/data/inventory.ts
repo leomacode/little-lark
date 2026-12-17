@@ -51,13 +51,14 @@ export const products: Product[] = [
 
 export const bestSeller = { product: biplane, soldThisWeek: 18 }
 
-// Totals for the whole store, not for the three products above.
-// Units sold this week is the last entry of weeklySales.
+// Totals for the whole store. Fixed values, not calculated from the three products or weeklySales.
 export const storeTotals = {
   products: 128,
   categories: 4,
   lowStock: 7,
   outOfStock: 3,
+  soldThisWeek: 412,
+  soldChange: '+8%',
 }
 
 export const weeklySales = [

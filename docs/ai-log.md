@@ -80,3 +80,22 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   now turns the model instead of being dropped, and the wheel also zooms while the pointer is over the viewer's buttons.
 - Review fix: after a failed load, three buttons were `disabled` but also had `aria-disabled="false"`. That attribute is now only
   present while loading.
+
+## Step 6b – production check
+
+- Production URL: https://leomacode-little-lark-yecg-omega.vercel.app/
+- Passed in headless Chrome at 1440 x 1024 and 393 wide: all files load with status 200 from the production domain, the deployed
+  files are identical to a local build, and the viewer screenshots match the local ones pixel for pixel.
+- Drag, buttons, wheel (desktop), pinch and swipe (simulated touch, mobile) work, and no frames are drawn while idle.
+- The only console message is a deprecation warning for `THREE.Clock`, which React Three Fiber uses. Nothing was changed.
+- Not tested on a real phone.
+
+## Step 7 – KPI cards
+
+- Correction: the 412 and +8% are now fixed store totals. Step 2 planned to take them from the weekly sales, but the brief lists
+  them with the other totals.
+- Labels, values and notes share their rows with the card beside them (CSS subgrid), so the numbers stay aligned when only one
+  label wraps.
+- The cards are a description list, so screen readers connect each label with its number and note.
+- Verified in Chrome: positions, icon and tint colours match the exports at 1440 and 393. No overflow from 320 to 1920, and rows
+  keep equal heights at 320 with much longer text.
