@@ -30,11 +30,3 @@
     height: clamp(380px, 100dvh - 558px, 466px);
   }
 }
-
-.chartSlot {
-  height: 268px;
-
-  @media (min-width: 1280px) {
-    height: auto;
-  }
-}

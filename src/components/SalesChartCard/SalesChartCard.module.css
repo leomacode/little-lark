@@ -1,0 +1,149 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 268px;
+  padding: var(--space-4);
+
+  @media (min-width: 1280px) {
+    height: auto;
+    padding-inline: var(--space-5);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.subtitle {
+  color: var(--color-text-tertiary);
+}
+
+.legend {
+  display: none;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+
+  @media (min-width: 1280px) {
+    display: flex;
+  }
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+  }
+}
+
+.legendLine {
+  width: 16px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-chart-line);
+}
+
+.legendDash line {
+  stroke: var(--color-chart-average);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 1.33;
+}
+
+/* Measured from the exports: 8 above the 450 line for its label, 28 below the 250 line for the week labels,
+   and the y-axis label column. The SVG fills the content box; labels are drawn in the padding. */
+.plot {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-2) 0 28px 34px;
+
+  @media (min-width: 1280px) {
+    padding-left: 40px;
+  }
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.yLabels {
+  fill: var(--color-text-tertiary);
+  text-anchor: end;
+}
+
+.xLabels {
+  fill: var(--color-text-tertiary);
+  text-anchor: middle;
+}
+
+.currentLabel {
+  fill: var(--color-text-primary);
+}
+
+.grid {
+  stroke: var(--color-chart-grid);
+}
+
+.axis {
+  stroke: var(--color-chart-axis);
+}
+
+.average {
+  stroke: var(--color-chart-average);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-chart-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  animation: draw var(--duration-slow) var(--ease-enter);
+}
+
+/* The points fade in together with the area while the line draws. */
+.area,
+.points {
+  animation: fade-in var(--duration-slow) var(--ease-enter);
+}
+
+.area {
+  fill: var(--color-chart-area);
+}
+
+.point {
+  fill: var(--color-bg-surface);
+  stroke: var(--color-chart-line);
+  stroke-width: 2;
+}
+
+/* The surface-coloured halo separates the current week's point from the line. */
+.current {
+  fill: var(--color-chart-line);
+  stroke: var(--color-bg-surface);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+
+/* Runs once, when the chart first mounts. Zero duration with reduced motion (tokens.css). */
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

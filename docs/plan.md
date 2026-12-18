@@ -69,8 +69,10 @@ including colours and shadows, are in `design-specs.md`.
 - The 380 minimum applies to the whole chart row (both cards). The 3D area fills the height left in its card.
 - The chart row therefore shrinks from 466 to a minimum of **380**, leaving about 138 of scrolling at
   1280 x 800. Provisionally accepted.
-- Step 13 checks whether tighter vertical gaps, using existing spacing tokens, reduce that scrolling.
-  The 380 minimum stays. Record the final trade-off here, for the README.
+- Step 13 checked tighter vertical gaps with existing spacing tokens. Measured at 1280 x 800: 138 of scrolling. The
+  tightest token-based option (section gaps 16 → 12, main padding 16 → 12, page inset 12 → 8) saves 28, leaving 110.
+  Approved: keep the Figma spacing and accept 138 of scrolling at 1280 x 800, because tightening saves only 28px and
+  moves every gap away from Figma. From a viewport height of 938 up the page no longer scrolls.
 - On screens taller than 1024 the chart row stays at 466 and spare space is left below.
 - 481–1279px keeps the mobile structure and uses the extra width. The restock panel is full width there too.
 - Mobile KPI labels are vertically centred on their icons.

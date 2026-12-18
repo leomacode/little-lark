@@ -6,6 +6,7 @@ import { KpiCards } from './components/KpiCards/KpiCards'
 import { PageHeader } from './components/PageHeader/PageHeader'
 import { ProductsCard } from './components/ProductsCard/ProductsCard'
 import { RestockPanel } from './components/RestockPanel/RestockPanel'
+import { SalesChartCard } from './components/SalesChartCard/SalesChartCard'
 import { Sidebar } from './components/Sidebar/Sidebar'
 import type { Product } from './data/inventory'
 
@@ -27,8 +28,7 @@ function App() {
         <PageHeader />
         <KpiCards />
         <div className={styles.chartRow}>
-          {/* Empty slot for the chart card, step 13 of docs/plan.md. */}
-          <div className={`card ${styles.chartSlot}`} />
+          <SalesChartCard />
           <BestSellerCard />
         </div>
         <ProductsCard selected={panelOpen ? product : undefined} onSelect={openPanel} />

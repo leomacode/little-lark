@@ -224,3 +224,33 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - (Found during step 12; relates to the step 6 viewer.) Console warning "THREE.Clock … use THREE.Timer": our code never uses
   `THREE.Clock` or the frame clock (`useFrame` only takes `invalidate`). It comes from `@react-three/fiber` 9.8.2 creating a
   `THREE.Clock` in its store, which three 0.187 marks deprecated. Not patched or downgraded; recorded in plan.md under Known limitations.
+
+### Step 13 – chart
+
+- SVG drawn in CSS pixels at its measured size (ResizeObserver on the SVG, no viewBox), so text and strokes are never scaled. All
+  insets live in CSS: `.plot` padding holds the y-label column (34 mobile, 40 desktop), 8 above the 450 line and 28 below the 250
+  line; labels are drawn in that padding with `overflow: visible`. No JS viewport detection; the W/"· this week" parts are
+  `desktop-only` tspans.
+- Curve: the plan's measured Bézier (both control points halfway between weeks, at each point's own height). Every segment is
+  monotone between its points, so it never overshoots. Average `Math.round(2073 / 6)` = 346, computed in the component.
+- Measured from the 2x exports (off-scale, used directly): line 2.5, average 1.5 with dash 4/3, points r 2 / stroke 2, W48 point
+  r 5 with a 2.5 surface halo (`paint-order: stroke`), legend line 16 x 3, legend dash 16 x 1.5 with `3 1.33` (estimate). The 350
+  gridline sits under the area, the 250 axis on top, as in the export. Type: axis labels caption 12 tertiary, W48 caption-medium
+  primary, legend small-medium secondary.
+- First draw: `pathLength=1` + dash keyframes on the line, opacity fade on area and points (the points fade in together with the area while
+  the line draws, a small addition). CSS animations run once on mount; resizing changes `d` but doesn't replay.
+  Reduced motion: zero-duration tokens.
+- Correction: subtitle had the 2px top margin copied from the best seller card; the export shows none (pixel scan: subtitle 2px low).
+  Removed; header now 42, gridlines land on the export's rows.
+- Correction: `.visually-hidden` on a `<table>` caused 49px horizontal overflow at 320 (tables ignore the 1px width). Wrapped the
+  table in a hidden div.
+- Verified in headless Chrome (Chrome extension unavailable): desktop 1440 x 1024 and mobile 393 pixel-compared with the exports,
+  text and gridlines within 1px, under 1% differing pixels outside the tooltip; chart row 380 at 1280 x 800 and 1279/768/480/320
+  without horizontal overflow; animation running at load, paused mid-draw screenshot shows left-to-right draw, none after resize,
+  0s with emulated reduced motion; hidden table with 6 rows and caption. Not checked with a screen reader.
+- Tighter gaps at 1280 x 800: saves at most 28 of 138 scrolling; kept Figma spacing (plan.md, Layout).
+- Follow-up check: the best seller card's 2px subtitle margin is in the exports (subtitle text at 47.5 from the card top in both
+  01-desktop.png and 03-mobile.png, 2px lower than the chart card's 45.5). It matches the app at 1440 x 1024 and 393, so it is
+  intended and kept. The two cards differ in Figma.
+- Leo approved keeping the Figma spacing at 1280 x 800 (plan.md, Layout).
+- Leo checked the chart in Safari: no problems, including the desktop-only `W` and `· this week` labels.
