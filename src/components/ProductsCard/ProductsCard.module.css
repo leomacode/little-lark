@@ -28,6 +28,11 @@
   padding: var(--space-1);
   border-radius: var(--radius-md);
   background: var(--color-bg-muted);
+  /* Full width up to 480, as designed. Above that (undesigned) it keeps its 480 width, left-aligned,
+     instead of stretching: 480 minus page padding, card border and header padding. */
+  @media (min-width: 481px) {
+    max-inline-size: 414px;
+  }
 
   @media (min-width: 1280px) {
     grid-template-columns: repeat(3, auto);

@@ -187,6 +187,7 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | W48 tooltip closed on load (shown in screen 01) | It is a hover/focus state |
 | Document scrolls with a sticky sidebar instead of a scrolling main area | Same appearance, native touch and keyboard scrolling, no nested scroll container competing with the 3D viewer's wheel zoom |
 | Shorter chart row and possible scrolling at 1280 x 800 | Keeps the viewer usable |
+| Above 480px (undesigned range) the filter control is capped instead of stretching to the full width; 320–480 stays full width as designed. | Brief and designer note specify full width only for 320–480 |
 | Added pressed and focus states | Required by the brief, missing in Figma |
 | Added viewer loading and failure states | Missing in Figma |
 

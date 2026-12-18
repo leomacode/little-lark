@@ -4,7 +4,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  height: 268px;
+  /* 268 at 393 (03-mobile.png), growing with the width to 466 at 1279 (the desktop chart row's maximum),
+     so the trend isn't flattened on wider screens. No sidebar below 1280, so the card follows the viewport. */
+  height: clamp(268px, 268px + (100vw - 393px) * 198 / 886, 466px);
   padding: var(--space-4);
   overflow-x: clip;
 

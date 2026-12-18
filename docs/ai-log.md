@@ -307,3 +307,17 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   artefact: after touch emulation headless Chrome keeps `(hover: hover)` false.
 - S14-004: a flipped W43 tooltip ran past the card's bottom; a clamp in its vertical translate keeps it inside the
   card (gap 15 where there's room, W43 about 9).
+
+### Responsive review polish
+
+- Whole-page responsive review (320–1440): no overflow, layout switches cleanly at 1280, 138 of scrolling at
+  1280 x 800. Fixed: below 1280 the chart card grows from 268 at 393 to 466 at 1279 (`clamp` on the viewport
+  width), so the trend isn't flattened; the filter control is capped at its 393 width (327) (superseded by S15-R001) and left-aligned.
+  `text-wrap: pretty` on KPI labels was reverted: at 393 it wrapped "At or below / reorder point", unlike the
+  export. Accepted as is: the 320 wing tip passing under the zoom-out button, and equal KPI card heights per row.
+  Verified 393 unchanged; tooltips, flip, clamp and focus scrolling at 393, 768, 1000 and 1279.
+- S15-R001: the filter cap first applied at every width (327, its 393 width), so 394–480 no longer stretched to full width as
+  the brief and designer note require. Now full width to 480 and capped from 481 at 414 (480 minus page padding, card border
+  and header padding), left-aligned; recorded under Deviations. Measured in headless Chrome (15px classic scrollbar):
+  control width 239 / 312 / 328 / 399 / 400 at 320 / 393 / 409 / 480 / 481 equals the header's content width; 414 at 768
+  and 1279; desktop 1280 unaffected (230); no horizontal overflow.
