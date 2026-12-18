@@ -86,10 +86,6 @@
     background: var(--color-bg-muted);
   }
 
-  &[aria-disabled] {
-    cursor: default;
-  }
-
   &[aria-current='page'] {
     background: var(--color-bg-selected);
     color: var(--color-text-accent);

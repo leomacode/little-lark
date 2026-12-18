@@ -114,8 +114,10 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 - Native `<select>` using Chrome's customisable styling (`appearance: base-select`). If that gets
   complicated, use the standard native select.
 - Test the Esc order with the dropdown open in Chrome.
-- Quantity: digits only, minimum 1, no maximum. Invalid values show the Error variant with
+- Quantity: digits only, minimum 1, no business maximum. Invalid values show the Error variant with
   "Enter a whole number of 1 or more." and block submit.
+- Quantity maximum 999999: technical input limit, not a business rule. Enforced by validation, not `maxLength`, so the entered value
+  is never shortened. Over the limit shows "Enter a number up to 999999." (Leo's wording).
 
 ### Products
 
@@ -186,6 +188,10 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | Added pressed and focus states | Required by the brief, missing in Figma |
 | Added viewer loading and failure states | Missing in Figma |
 
+## Known limitations
+
+- 3D chunk > 500 kB (three.js), lazy-loaded separately from the main bundle, so it doesn't affect initial load.
+
 ## Structure
 
 ```text
@@ -225,8 +231,8 @@ After each step, add the task report's point 6 (AI decisions and corrections) to
 9. Desktop table.
 10. Mobile list.
 11. Restock panel: open, close, focus, animation.
-12. Restock form: quantity, supplier, validation. Empty, decimal or exponent input (`1e3`) is invalid. Show the error
-    on submit, then validate on each edit until corrected.
+12. Restock form: quantity, supplier, validation. Empty, decimal or exponent input (`1e3`) is invalid. Validate on submit,
+    then live: after the first submit the error always reflects the current input.
 13. Chart: axes, line, area, average (`Math.round` over the weekly data: 345.5 → 346). Then check the full dashboard at 1280 x 800, including tighter gaps.
 14. Chart tooltips. Verify opening and dismissal for each input method in `brief.md`.
 15. Final check at 320, 393, 480, 768, 1279, 1280 x 800 and 1440 x 1024; acceptance checklist; README.

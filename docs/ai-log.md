@@ -176,3 +176,48 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Review correction: the scrollbar space was first reserved by a media query, which shifted tall windows without a scrollbar by 15px.
 - Review correction: resizing the window while the panel was open left the scrollbar space outdated (a 15px shift on close) and could leave
   the focused row outside the window. One resize listener, active only while the panel is open, now updates the space and keeps the row in view.
+
+## Step 12 – restock form
+
+- Quantity is `type="text"` with `inputMode="numeric"`, checked against `/^\d*[1-9]\d*$/`: digits only, at least 1, no maximum, also
+  beyond Number's safe range. `type="number"` would accept `e`, decimals and scroll changes. (superseded by the maxLength entry below)
+- The form resets during render when `open` turns true, also for the same product. The input has its new value before it takes focus,
+  and the old values stay visible while the panel slides out. Focus moves to quantity right after `showModal()`.
+- The error shows on submit and then follows each edit. An invalid submit keeps focus on quantity. The helper is the input's
+  `aria-describedby` and a polite live region. Submitting the same invalid value again is not announced a second time, because the
+  text does not change; accepted.
+- Focus border is 2px inside the control, as in the references. In the Error variant the red border stays and the focus ring goes outside it.
+- Select uses `appearance: base-select`; the truck and chevron sit on top of it in the same grid cell, so it looks the same without
+  base-select. Figma has no open dropdown: its list uses existing tokens (`elevation-popover`, `radius-md`, hover/pressed rules) and keeps
+  Chrome's checkmark for the selected option. Derived, not from Figma.
+- Off-scale values: 16px select icons (measured), `3em` space for the "units" suffix, and a 1px icon inset so icons line up with the text
+  inside the 1px border.
+- Cursor fix: `cursor: default` for `[aria-disabled='true']` moved to `global.css`, replacing the copies in Sidebar and ProductsCard.
+- Review correction: an extra `--space-6` gap above the first field put the whole form 4px lower than the export. A pixel scan of the 2x
+  export against the app at DPR 2 found it; with the default `--space-5` every edge matches.
+- Verified in headless Chrome: empty, `0`, `00`, `2.5`, `1e3`, `-1` and `" 5 "` are invalid; `1`, `36` and `007` close the panel; a
+  32-digit number now shows the over-limit error (see the 999999 limit below). Values reset on reopen and on switching products
+  (36, 32, 20). Esc first closes the open dropdown, then the panel. Mobile at 393: full-width panel, no overflow. Not tested with a
+  screen reader or on a real phone.
+- Leo's decision: validate on submit, then live. The error is derived from a `submitted` flag and the current value, so after the first
+  submit it reappears when a corrected value becomes invalid again. `submitted` resets on every open; plan step 12 updated.
+- Review correction: below about 370px the default supplier text ran under the chevron and was cut off. The customisable select puts
+  its text in a flex item, so `text-overflow: ellipsis` never applied. The text now wraps between the icons and the control grows
+  (56px at 320 and 360); from 393 up it stays one line at 36px, matching the exports. Block padding is `--space-2` minus the 1px border
+  (7px, off-scale), so one line is still exactly 36px. Verified at 320, 360, 393, 480 and 1440; desktop edges unchanged in the pixel scan.
+- Review fix: the quantity regex is now `/^0*[1-9]\d*$/`. Same accepted values, without backtracking on long invalid input.
+- Accepted: at 320 the open dropdown is a little wider than the field (about x=20 to the screen edge, field 24–296). It stays on screen
+  without horizontal scrolling. Figma has no design for the open state, so it is left as Chrome lays it out.
+
+### Step 12 – quantity input limit (Leo's own decision)
+
+- Context: while testing, Leo found the quantity field accepted very long numbers (e.g. 99999999999). Negative and
+  decimal input were already rejected by validation.
+- Decision (Leo's): limit the input to 6 digits with `maxLength={6}` (max 999999). (`maxLength` superseded by validation, see the review correction below)
+- Reason: Unrealistic for a reorder, and a guard for when the value is converted to a number (e.g. when sent to a backend). The brief
+  defines no maximum, so this is a technical limit, not a business rule.
+- Trade-off: a real maximum would come from the business (e.g. supplier limits); this is only a technical guard. Recorded in plan.md.
+- Review correction: `maxLength={6}` silently cut overlong input, so pasting 12345678 became the valid quantity 123456. The input now
+  keeps the full value and validation enforces the 999999 limit, so an overlong value blocks submit. Over the limit shows "Enter a number
+  up to 999999." (Leo's choice of a separate message); other invalid input keeps "Enter a whole number of 1 or more." Leading zeros
+  don't count towards the limit (`0000001` is 1). Recorded in plan.md.

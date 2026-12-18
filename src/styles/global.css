@@ -27,6 +27,11 @@
   cursor: pointer;
 }
 
+/* Visual-only controls without an action. */
+:where([aria-disabled='true']) {
+  cursor: default;
+}
+
 :where(:disabled) {
   cursor: not-allowed;
 }

@@ -119,6 +119,159 @@
   }
 }
 
+.form {
+  display: contents;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1-5);
+  margin-top: var(--space-5);
+}
+
+/* The input or select fills the box; the suffix and icons are stacked on top of it in the same cell. The box grows only when
+   the supplier text wraps on narrow screens. */
+.control {
+  display: grid;
+  align-items: center;
+  min-height: var(--size-control);
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.input,
+.select {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+
+  /* As in the references, the focus border is 2px and replaces the default one, inside the box. */
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.input {
+  /* Room on the right for the suffix. */
+  padding-inline: var(--space-3) calc(var(--space-3) + 3em);
+
+  /* Error variant: a 2px border, without moving the text. */
+  &[aria-invalid='true'] {
+    border-color: var(--color-border-danger);
+    box-shadow: inset 0 0 0 1px var(--color-border-danger);
+
+    /* The red border stays while it is corrected, so the focus ring goes outside it. */
+    &:focus-visible {
+      outline-offset: 0;
+    }
+  }
+}
+
+.suffix,
+.truck,
+.chevron {
+  margin-inline: calc(var(--space-3) + 1px);
+  pointer-events: none;
+}
+
+.suffix {
+  justify-self: end;
+  color: var(--color-text-tertiary);
+}
+
+.help {
+  color: var(--color-text-tertiary);
+
+  &[data-error] {
+    color: var(--color-text-danger);
+  }
+}
+
+.select {
+  /* Clears the icons: 12px padding, 16px icon and an 8px gap on each side. The block padding keeps one line at 36px with the
+     1px border, and spaces the lines when the delivery text wraps below about 370px. */
+  padding-block: calc(var(--space-2) - 1px);
+  padding-inline: calc(var(--space-3) + 16px + var(--space-2));
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-bg-hover);
+    }
+  }
+
+  &:active {
+    background: var(--color-bg-muted);
+  }
+}
+
+.truck,
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--color-icon-secondary);
+}
+
+.chevron {
+  justify-self: end;
+}
+
+/* Customisable select: the list of options is styled too. Elsewhere the browser shows its own list. */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    /* The customisable select does not centre its text by itself, unlike the icons beside it. */
+    display: flex;
+    align-items: center;
+
+    /* The chevron above replaces the built-in arrow. */
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      margin-block: var(--space-1);
+      padding: var(--space-1);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-surface);
+      box-shadow: var(--elevation-popover);
+    }
+
+    & option {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-enter);
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-bg-hover);
+        }
+      }
+
+      &:active {
+        background: var(--color-bg-muted);
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+
 .footer {
   display: flex;
   justify-content: flex-end;
