@@ -72,6 +72,15 @@ body {
   outline: 2px solid var(--color-border-focus);
 }
 
+/* Scrolling to a focused element keeps it clear of the sticky app bar (WCAG 2.4.11). No app bar on desktop. */
+html {
+  scroll-padding-top: var(--size-app-bar);
+
+  @media (min-width: 1280px) {
+    scroll-padding-top: 0;
+  }
+}
+
 /* The page behind an open dialog does not scroll. */
 html:has(dialog[open]) {
   overflow: hidden;

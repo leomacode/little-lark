@@ -1,9 +1,12 @@
+/* During a resize the chart is drawn at the previous width for a frame, until ResizeObserver updates it.
+   clip, not hidden: no scroll container, so tooltips can still extend upward. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   height: 268px;
   padding: var(--space-4);
+  overflow-x: clip;
 
   @media (min-width: 1280px) {
     height: auto;
@@ -55,18 +58,84 @@
    and the y-axis label column. The SVG fills the content box; labels are drawn in the padding. */
 .plot {
   flex: 1;
+  --axis-labels: 28px; /* Also limits the flipped tooltip, see SalesChartCard.tsx. */
   min-height: 0;
-  padding: var(--space-2) 0 28px 34px;
+  padding: var(--space-2) 0 var(--axis-labels) 34px;
 
   @media (min-width: 1280px) {
     padding-left: 40px;
   }
 }
 
+/* The SVG's box: the points and the tooltip are positioned in its coordinates.
+   isolation keeps their z-indexes local, so they stay below the sticky app bar. */
+.canvas {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+}
+
 .svg {
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+/* Invisible hit area over each point, larger than the dot: 24 with a mouse, 44 on touch.
+   On touch the width is at most the distance between points (100% is the plot width, six columns),
+   so neighbouring hit areas never overlap. Above the tooltip (z-index 1), so an open tooltip never covers
+   another point. */
+.hit {
+  position: absolute;
+  z-index: 2;
+  width: 24px;
+  /* Focus scrolling leaves room for the tooltip above the point: 52 tall plus the 15 gap. */
+  scroll-margin-top: 67px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
+
+  @media (pointer: coarse) {
+    width: min(44px, 100% / 6);
+    height: 44px;
+  }
+}
+
+/* Measured from 01-desktop.png: 141 x 52 for W48, the width follows the text. Caption line, 2px gap, small line. */
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-0-5);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+  box-shadow: var(--elevation-popover);
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fade-in var(--duration-fast) var(--ease-enter);
+
+  /* Hoverable with a mouse (WCAG 1.4.13). The bridge covers the gap to the point, so moving onto the
+     tooltip doesn't leave it. On touch it lets taps through to the points below. */
+  @media (hover: hover) {
+    pointer-events: auto;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 15px;
+    }
+
+    &.below::after {
+      inset: auto 0 100%;
+    }
+  }
+}
+
+.tooltipWeek {
+  color: var(--color-text-disabled);
 }
 
 .yLabels {

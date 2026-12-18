@@ -124,6 +124,9 @@
   --size-row: 52px;
   --size-sidebar: 232px;
   --size-panel: 440px;
+  /* Derived, not a Figma token: the mobile app bar (control, 8px padding above and below, 1px border).
+     Also the page's scroll-padding, so focused elements aren't hidden behind the sticky bar. */
+  --size-app-bar: calc(var(--size-control) + 2 * var(--space-2) + 1px);
 
   /* Duration */
   --duration-fast: 120ms;

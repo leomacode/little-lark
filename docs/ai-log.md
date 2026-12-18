@@ -254,3 +254,56 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   intended and kept. The two cards differ in Figma.
 - Leo approved keeping the Figma spacing at 1280 x 800 (plan.md, Layout).
 - Leo checked the chart in Safari: no problems, including the desktop-only `W` and `· this week` labels.
+
+### Step 14 – chart tooltips
+
+- Each point gets a transparent native `<button>` over the SVG (24 hit area, 44 with `pointer: coarse`), with an
+  accessible name such as "Week 46, 336 units sold, down 3%". The SVG stays `aria-hidden`; the hidden table remains.
+  One `active` index in state. Mouse hover and keyboard focus open it, pointer leave and blur close it. A touch or pen
+  press records whether that point was already open, so the click toggles it; mouse and keyboard clicks do nothing extra.
+  While open, a document listener closes it on Esc and on a press outside the points.
+- Position without measuring: `translate: clamp(-x, -50%, width - x - 100%) -100%`, where % is the tooltip's own
+  width, keeps it centred and inside the plot. W48 uses the measured `calc(14.5px - 100%)`, on mobile too (plan.md).
+  Bottom edge 15 above the point's centre.
+- Measured from 01-desktop.png (2x): 141 x 52, padding 8/12 (`--space-2`/`--space-3`), radius 8 (`--radius-md`),
+  colours #16161F / #8F8FA3 / white = bg/inverse, text/disabled, text/inverse. Correction during the step: line 1 is
+  Caption/Regular 12/16, not Small/Regular (13px made W48 147 wide; the export's lines are both 116.5 wide). Line 2
+  Small/Medium 13/18, 2px gap (`--space-0-5`).
+- Inferred: active point takes the current-week style (filled, r 5, surface halo), the only active point in the
+  reference. Tooltip fades in with `--duration-fast`/`--ease-enter` (derived); closing is instant. Content from
+  `weeklySales` + shared `weekChange`.
+- Verified in headless Chrome through DevTools: closed on load; hover opens and moves between points, leave closes;
+  Tab order W43→W48 with each tooltip, Shift+Tab, Esc (focused and hover-only), refocus reopens, 2px focus ring; touch
+  emulation at 393, 320 and 1000: tap opens each point, second tap closes, tap outside and on blank chart close;
+  contents and signs for all six weeks (+18, +8, −3, +13, +8; W43 units only); 0s fade with reduced motion;
+  no horizontal overflow. W48 at 1440: 138.8 x 52, right edge 14.5 past the point, line 2 glyph rows exact,
+  line 1 1px higher, 2px narrower overall (Chrome's Lato vs Figma's).
+- Limits: at 320 the open W48 tooltip covers the end of the subtitle; on mobile W47/W48 tooltips extend above the
+  plot into the header (inside the card). Tooltip has `pointer-events: none`, so it can't be hovered (the content is
+  in the point's name and the table). Not checked on a real touch device or with a screen reader.
+- Review fixes: tooltip moved into the points wrapper, which closes on mouse `pointerleave`, so the mouse can move
+  onto it (WCAG 1.4.13); with `(hover: hover)` it takes pointer events plus a 15px bridge over the gap, on touch taps
+  pass through. Touch hit width `min(44px, 100% / 6)` = point spacing (320: 36.7, no overlap). Verified 1440/1280:
+  point → gap → tooltip → back stays open, leaving both closes, Esc and click; 393/320: edge and through-tooltip taps.
+  Accepted assumptions (Leo): mobile tooltip may cover the subtitle/header, inferred active-point style, fade-in
+  with instant close.
+- Second review: the hoverable-tooltip fix caused a hover regression at 1280 (the open W43 tooltip covered the W44
+  point), caught by the independent review; fixed with `z-index: 2` on the hit areas. Also: pointer cancel clears the
+  tap state, mouse leave falls back to the keyboard-focused point's tooltip, names include the date range.
+- Esc now sets a `dismissed` ref, so mouse leave doesn't bring back the focused point's tooltip after Esc. Hover,
+  focus or a tap clears it.
+- Removed the focused-point fallback: it added state and caused two edge cases; simpler behaviour is more robust.
+- Transient horizontal overflow while resizing (the chart is drawn at the old width for a frame until ResizeObserver
+  updates it) fixed with `overflow-x: clip` on the chart card; focus rings, axis labels and tooltips unclipped at 1440,
+  1280, 393 and 320, no `overflow-clip-margin` needed.
+- S14-002: the z-index on the hit areas caused a stacking regression (points and tooltip over the sticky app bar),
+  fixed with `isolation: isolate` on the chart canvas. S14-001: focus obscured by the sticky app bar (WCAG 2.4.11),
+  fixed with `scroll-padding-top: var(--size-app-bar)` below 1280 (derived token, also the bar's height) and
+  `scroll-margin-top: 67px` (tooltip 52 + gap 15) on the hit areas; Chromium scrolls partly hidden points without JS.
+- Tooltip flips below the point when the app bar would cover it.
+- S14-003 (review): the flip was measured only on opening, so it went stale on scroll, resize and across 1280. Now a
+  layout effect rechecks it while a tooltip is open (scroll, resize, chart size); `open()` removed. This reverses the
+  earlier "measure once" decision, at the reviewer's request. A one-off mouse failure in the previous round was a test
+  artefact: after touch emulation headless Chrome keeps `(hover: hover)` false.
+- S14-004: a flipped W43 tooltip ran past the card's bottom; a clamp in its vertical translate keeps it inside the
+  card (gap 15 where there's room, W43 about 9).
