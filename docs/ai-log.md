@@ -221,3 +221,6 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   keeps the full value and validation enforces the 999999 limit, so an overlong value blocks submit. Over the limit shows "Enter a number
   up to 999999." (Leo's choice of a separate message); other invalid input keeps "Enter a whole number of 1 or more." Leading zeros
   don't count towards the limit (`0000001` is 1). Recorded in plan.md.
+- (Found during step 12; relates to the step 6 viewer.) Console warning "THREE.Clock … use THREE.Timer": our code never uses
+  `THREE.Clock` or the frame clock (`useFrame` only takes `invalidate`). It comes from `@react-three/fiber` 9.8.2 creating a
+  `THREE.Clock` in its store, which three 0.187 marks deprecated. Not patched or downgraded; recorded in plan.md under Known limitations.

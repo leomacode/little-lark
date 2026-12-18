@@ -191,6 +191,8 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 ## Known limitations
 
 - 3D chunk > 500 kB (three.js), lazy-loaded separately from the main bundle, so it doesn't affect initial load.
+- Console warning "THREE.Clock: This module has been deprecated": dependency deprecation warning from R3F internals, no functional
+  impact. `@react-three/fiber` 9.8.2 creates a `THREE.Clock` in its store; three 0.187 warns about it (deprecated in r183).
 
 ## Structure
 
