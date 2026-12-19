@@ -6,6 +6,7 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 
 - Before coding, I ran the Modern Web Guidance skill so Claude Code wrote the code to its standards from the start. It was
   guidance, not a review tool; the later reviews, axe and Lighthouse checked the result.
+- The Figma MCP hit the Starter plan limit, so I extracted the tokens manually into `docs/design-specs.md`.
 
 ## Step 1 – tokens, fonts, global styles
 
@@ -213,6 +214,9 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Review fix: the quantity regex is now `/^0*[1-9]\d*$/`. Same accepted values, without backtracking on long invalid input.
 - Accepted: at 320 the open dropdown is a little wider than the field (about x=20 to the screen edge, field 24–296). It stays on screen
   without horizontal scrolling. Figma has no design for the open state, so it is left as Chrome lays it out.
+- During my manual check I noticed the supplier select text wasn't vertically centred. Cause: the customisable select
+  (`appearance: base-select`) doesn't centre its text by itself, unlike the icons beside it. Claude Code fixed it with
+  `display: flex; align-items: center` on the select inside the `@supports (appearance: base-select)` block.
 
 ### Step 12 – quantity input limit (Leo's own decision)
 
