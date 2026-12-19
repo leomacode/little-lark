@@ -192,6 +192,7 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | Added pressed and focus states | Required by the brief, missing in Figma |
 | Added viewer loading and failure states | Missing in Figma |
 | iOS only (`@supports (-webkit-touch-callout: none)`): quantity input and supplier select text 16px instead of 14px. Elsewhere 14px as in Figma. On iOS the supplier text wraps to two lines below about 405px (36 → 56px) | Prevent auto-zoom: iOS Safari zooms the page when a focused field's text is under 16px, which left the panel zoomed and cut off. User zoom stays allowed (no `maximum-scale`/`user-scalable`) |
+| Touch screens only (`(hover: none) and (pointer: coarse)`, checked with `matchMedia` on open): the restock panel's initial focus is on its heading (`tabindex="-1"`) instead of the quantity input. Elsewhere it stays on quantity | Focusing the input opens the on-screen keyboard, which covers the panel and makes iOS shift the layout (scrolling in the panel jumped to the footer) |
 
 ## Known limitations
 

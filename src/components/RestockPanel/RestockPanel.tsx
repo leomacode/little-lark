@@ -20,6 +20,7 @@ function quantityError(quantity: string) {
 export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const quantityRef = useRef<HTMLInputElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const [quantity, setQuantity] = useState('')
   const [supplier, setSupplier] = useState(suppliers[0].name)
   const [submitted, setSubmitted] = useState(false)
@@ -73,7 +74,10 @@ export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
     window.addEventListener('resize', handleResize)
     dialog.showModal()
     // showModal() focuses the close button, the first focusable element. The quantity is the first thing to fill in.
-    quantityRef.current?.focus()
+    // On touch screens that would open the on-screen keyboard, which covers the panel and makes iOS shift the layout, so
+    // there the heading takes the focus and the keyboard opens only when the field is tapped.
+    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
+    ;(touch ? headingRef.current : quantityRef.current)?.focus()
 
     return () => {
       window.removeEventListener('resize', handleResize)
@@ -105,7 +109,7 @@ export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
           <p className={`text-caption-regular ${styles.meta}`}>
             SKU {product.sku} · {product.category} · {product.age}
           </p>
-          <h2 id="restock-title" className="text-heading-panel">
+          <h2 ref={headingRef} id="restock-title" className="text-heading-panel" tabIndex={-1}>
             {product.name}
           </h2>
           <p className={`text-small-regular ${styles.description}`}>Order more stock from the supplier.</p>
