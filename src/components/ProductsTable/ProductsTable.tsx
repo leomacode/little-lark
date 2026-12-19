@@ -54,6 +54,7 @@ export function ProductsTable({ selected, onSelect }: ProductsProps) {
                       type="button"
                       className={`text-body-medium ${styles.button}`}
                       data-sku={product.sku}
+                      aria-haspopup="dialog"
                       onClick={() => onSelect(product)}
                     >
                       {product.name}

@@ -18,6 +18,7 @@ export function ProductsList({ selected, onSelect }: ProductsProps) {
               type="button"
               className={styles.item}
               data-sku={product.sku}
+              aria-haspopup="dialog"
               aria-current={product === selected || undefined}
               onClick={() => onSelect(product)}
             >

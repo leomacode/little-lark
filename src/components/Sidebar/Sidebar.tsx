@@ -1,5 +1,5 @@
 import { Ellipsis, LayoutDashboard, Package, Settings, ShoppingBag } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { storeTotals } from '../../data/inventory'
 import { Logo } from '../Logo/Logo'
 import styles from './Sidebar.module.css'
@@ -13,7 +13,8 @@ function NavItem({ current, children }: NavItemProps) {
       <a
         className={`text-body-medium ${styles.item}`}
         {...(current
-          ? { href: '#', 'aria-current': 'page' }
+          ? // The current page: the link stays, without jumping to the top or adding # to the URL.
+            { href: '#', 'aria-current': 'page', onClick: (event: MouseEvent) => event.preventDefault() }
           : { role: 'link', tabIndex: 0, 'aria-disabled': true })}
       >
         {children}

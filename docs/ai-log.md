@@ -321,3 +321,25 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   and header padding), left-aligned; recorded under Deviations. Measured in headless Chrome (15px classic scrollbar):
   control width 239 / 312 / 328 / 399 / 400 at 320 / 393 / 409 / 480 / 481 equals the header's content width; 414 at 768
   and 1279; desktop 1280 unaffected (230); no horizontal overflow.
+
+### States and accessibility review
+
+- Whole-page review (headless Chrome via puppeteer-core and axe-core in a scratch folder, not project dependencies;
+  the Chrome extension wasn't connected). Lighthouse Accessibility 100 at 1440 and 393, axe 0 violations. States
+  match components.png and the plan's mappings (primary pressed measured #1C46BC); Esc closes an open supplier list
+  before the panel; reduced motion makes panel, scrim, chart draw, tooltip and 45° turn instant; CLS 0 on load and
+  on panel open/close; all text and focus-ring contrast passes AA.
+- Fixed: zoom buttons at 1x/2x used `disabled`, which dropped keyboard focus to the body. Now `aria-disabled`
+  (zoomTo() already ignores the click at a limit) with the 40% style scoped to the zoom buttons, because the visual-only
+  menu button also uses `aria-disabled` and must keep its look. Caught during verification: the 40% opacity also faded
+  the focus ring on the focused button, so while focused only the icon is dimmed.
+  Side effect: Zoom in is also dimmed during the short model load (it was `aria-disabled` there already).
+- Fixed: mobile tap highlight off for buttons, links and selects; the Inventory link no longer jumps to the top or adds
+  `#`; table and list row buttons have `aria-haspopup="dialog"`.
+- Accepted (Leo): the press on an unselected visual-only filter is invisible (`bg/muted` on the `bg/muted` track, as in
+  the plan's state table); no banner landmark on desktop (the app bar is mobile-only).
+- Known limitations: rotate and zoom buttons show a hover colour while the model loads; the focus ring is 1.41:1 against
+  the primary button's own fill (AAA 2.4.13 only; 3.68:1 against the page); on phones the quantity input's required
+  initial focus may open the keyboard at once; no nav landmark on mobile (menu visual only); the Inventory link's focus
+  ring is offset 1px (browser default for links); Lighthouse performance on the dev server isn't representative.
+  Not verified: real screen reader, real touch devices, forced colours.

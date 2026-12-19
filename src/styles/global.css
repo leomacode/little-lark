@@ -41,6 +41,11 @@
   text-decoration: none;
 }
 
+/* Mobile browsers' tap flash would cover the designed pressed states. */
+:where(button, a, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+
 :where(img, svg, canvas) {
   display: block;
   max-width: 100%;

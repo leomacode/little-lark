@@ -174,17 +174,20 @@ export function ModelViewer({ name }: { name: string }) {
       </div>
 
       <div className={styles.zoom}>
+        {/* aria-disabled at a limit, not disabled: a disabled button would drop the keyboard focus.
+            zoomTo() ignores the click there. */}
         <IconButton
           label="Zoom in"
-          aria-disabled={loading || undefined}
-          disabled={failed || zoomLimit === 'max'}
+          aria-disabled={loading || zoomLimit === 'max' || undefined}
+          disabled={failed}
           onClick={() => zoomTo(zoom.current + ZOOM_STEP)}
         >
           <ZoomIn />
         </IconButton>
         <IconButton
           label="Zoom out"
-          disabled={failed || zoomLimit === 'min'}
+          aria-disabled={zoomLimit === 'min' || undefined}
+          disabled={failed}
           onClick={() => zoomTo(zoom.current - ZOOM_STEP)}
         >
           <ZoomOut />
