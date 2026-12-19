@@ -2,6 +2,12 @@
 
 Decisions and corrections from working with Claude Code, per step. Input for the README.
 
+## Setup
+
+- Before coding, I ran the Modern Web Guidance skill so Claude Code wrote the code to its standards from the start. It was
+  guidance, not a review tool; the later reviews, axe and Lighthouse checked the result.
+- The Figma MCP hit the Starter plan limit, so I extracted the tokens manually into `docs/design-specs.md`.
+
 ## Step 1 – tokens, fonts, global styles
 
 - Generated `tokens.css` from the tables in `design-specs.md` with a throwaway script instead of typing it over, then
@@ -208,6 +214,9 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - Review fix: the quantity regex is now `/^0*[1-9]\d*$/`. Same accepted values, without backtracking on long invalid input.
 - Accepted: at 320 the open dropdown is a little wider than the field (about x=20 to the screen edge, field 24–296). It stays on screen
   without horizontal scrolling. Figma has no design for the open state, so it is left as Chrome lays it out.
+- During my manual check I noticed the supplier select text wasn't vertically centred. Cause: the customisable select
+  (`appearance: base-select`) doesn't centre its text by itself, unlike the icons beside it. Claude Code fixed it with
+  `display: flex; align-items: center` on the select inside the `@supports (appearance: base-select)` block.
 
 ### Step 12 – quantity input limit (Leo's own decision)
 
@@ -373,3 +382,23 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   1.035:1), and reads clearly in a 2x screenshot. A pressed row looks like a selected one without the blue bar.
   Re-checked: Space shows the press on all three desktop rows (A005); a row with `aria-current` stays #EFF6FF with its bar;
   forced GLB failure keeps focus at 1440 and 393 (A004); axe 0 violations at 1440 and 393, normal and failed viewer.
+- Fallback render (`toy-biplane-000.png`, Leo: the LCP element) now has `fetchpriority="high"`. It never had `loading="lazy"`;
+  only the 3D scene is lazy-loaded. Verified in the production build (headless Chrome, 1440): the rendered `<img>` carries
+  `fetchpriority="high"` and no `loading` attribute. Build and lint pass. LCP not measured.
+- Mobile Lighthouse (Leo): Performance 93, LCP 2.4 s on the fallback PNG, TBT 260 ms. The fallback is now a `<picture>`
+  with lossless WebP at 240 and 480 (1x/2x of its 240px maximum in `.stage`, the same at 1440 and 393) and the PNG as
+  fallback; width/height unchanged. Made with sharp in a scratchpad script, not a project dependency. 249 kB → 23/55 kB.
+  Lossless, because q92 differed visibly in a pixel diff. Screenshots of the fallback (GLB blocked) before and after: 1440
+  at DPR 2 mean difference 0.3/255; 393 at DPR 3 mean 0.5/255, slightly softer edges at 2x zoom because 480 is stretched
+  to 720 device pixels. CLS unchanged (0 at 393, 0.0002 at 1440, as before). The viewer still loads ("Drag to rotate").
+- TBT: IntersectionObserver rejected: at Lighthouse's mobile viewport (412 x 823) the viewer starts at 790, so it is
+  visible on load and the observer would fire at once (320 x 568: 830, inside a 300px margin). Local Lighthouse put the
+  `Scene` chunk at about 300 ms of long tasks. Leo's choice: the chunk now starts after the load event, when the browser is
+  idle (`requestIdleCallback` with a 2 s timeout; `setTimeout` in Safari, which has no requestIdleCallback). Fallback,
+  "Loading 3D view…", failure state and focus unchanged. Verified in headless Chrome at 1440 and 393: the Scene request
+  starts after `loadEventEnd` (e.g. 112 vs 49 ms); the viewer reaches "Drag to rotate" and Enter on Zoom in zooms; Zoom in
+  focused during loading keeps focus; with the GLB blocked it shows "3D view unavailable", controls `aria-disabled`.
+- Added the optional 720px lossless WebP for 3x screens (90 kB): 393 at DPR 3 now picks it, mean difference from the PNG
+  0.18/255 (was 0.5 with the 480). Local mobile Lighthouse (`vite preview`, uncompressed, not comparable to Vercel):
+  before deferring 84 / LCP 3.6 s / TBT 190 ms (one run); after 96 / 2.3 s / 100–130 ms (two runs), CLS 0.
+- Production source maps on (`build.sourcemap: true`; the repo is public). Build emits `index-*.js.map` and `Scene-*.js.map`.
