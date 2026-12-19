@@ -346,3 +346,7 @@ Decisions and corrections from working with Claude Code, per step. Input for the
 - S15-V001: viewer controls with `aria-disabled` (loading, zoom limits) no longer show hover or pressed backgrounds; the
   override sits in ModelViewer.module.css, so the visual-only menu button keeps its states. Verified loading, zoom out at 1x,
   zoom in at 2x (focus and full ring kept) and the menu at 393.
+- S15-A001: while the model loads the status element reads "Loading 3D view…" (then "Drag to rotate"), and the rotate
+  buttons share the zoom buttons' disabled look; the 40% style now covers every `aria-disabled` viewer button.
+- S15-A002 not fixed, recorded under Known limitations: the tooltip logic is frozen, because each earlier tooltip fix
+  added edge cases and the data stays available through the point's accessible name and the hidden table.

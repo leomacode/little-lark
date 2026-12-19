@@ -12,10 +12,24 @@
     height: auto;
   }
 
-  /* Controls that can't act (loading, zoom limit) keep IconButton's resting background on hover and press.
-     Here, not in IconButton: the visual-only menu button keeps its states. Outranks IconButton's :hover:enabled. */
-  & button[aria-disabled='true']:is(:hover, :active) {
-    background: var(--color-bg-surface);
+  /* Controls that can't act yet or at a zoom limit: the disabled look of IconButton, without hover or press.
+     aria-disabled instead of disabled keeps them focusable. Here, not in IconButton: the visual-only menu button
+     keeps its states. Outranks IconButton's :hover:enabled. */
+  & button[aria-disabled='true'] {
+    opacity: 0.4;
+
+    &:is(:hover, :active) {
+      background: var(--color-bg-surface);
+    }
+
+    /* A focus ring at 40% would be hard to see: while focused only the icon is dimmed. */
+    &:focus-visible {
+      opacity: 1;
+
+      & svg {
+        opacity: 0.4;
+      }
+    }
   }
 }
 
@@ -83,20 +97,6 @@
   right: var(--space-3);
   display: grid;
   gap: var(--space-2);
-
-  /* The disabled look of IconButton, for a zoom button at its limit (aria-disabled keeps it focusable). */
-  & > [aria-disabled='true'] {
-    opacity: 0.4;
-
-    /* A focus ring at 40% would be hard to see: while focused only the icon is dimmed. */
-    &:focus-visible {
-      opacity: 1;
-
-      & svg {
-        opacity: 0.4;
-      }
-    }
-  }
 }
 
 .rotate {

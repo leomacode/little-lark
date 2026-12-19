@@ -214,6 +214,8 @@ export function ModelViewer({ name }: { name: string }) {
       <p className={`text-caption-medium ${styles.hint}`} role="status">
         {failed ? (
           '3D view unavailable'
+        ) : loading ? (
+          'Loading 3D view…'
         ) : (
           <>
             <Rotate3d />
