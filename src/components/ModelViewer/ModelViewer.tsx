@@ -11,6 +11,9 @@ import {
   type ReactNode,
 } from 'react'
 import fallbackImage from '../../assets/toy-biplane-000.png'
+import fallbackWebp1x from '../../assets/toy-biplane-000-240.webp'
+import fallbackWebp2x from '../../assets/toy-biplane-000-480.webp'
+import fallbackWebp3x from '../../assets/toy-biplane-000-720.webp'
 import { IconButton } from '../IconButton/IconButton'
 import styles from './ModelViewer.module.css'
 import type { SceneHandle } from './Scene'
@@ -50,6 +53,9 @@ class SceneBoundary extends Component<BoundaryProps, { failed: boolean }> {
 
 export function ModelViewer({ name }: { name: string }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
+  // The Scene chunk (three.js) starts loading only after the page's load event, when the browser is idle,
+  // so it doesn't block the initial load. The status reads "Loading 3D view…" until then.
+  const [sceneStarted, setSceneStarted] = useState(false)
   const [zoomLimit, setZoomLimit] = useState<'min' | 'max' | null>('min')
   const scene = useRef<SceneHandle>(null)
   const viewer = useRef<HTMLDivElement>(null)
@@ -79,6 +85,23 @@ export function ModelViewer({ name }: { name: string }) {
     // At a limit the event is left alone, so the page scrolls. A pinch never zooms the page instead.
     if (changed || event.ctrlKey) event.preventDefault()
   })
+
+  useEffect(() => {
+    let idle: number | undefined
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const start = () => {
+      // Safari has no requestIdleCallback.
+      if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(() => setSceneStarted(true), { timeout: 2000 })
+      else timer = setTimeout(() => setSceneStarted(true))
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      if (idle !== undefined) cancelIdleCallback(idle)
+      clearTimeout(timer)
+    }
+  }, [])
 
   // React adds these as passive listeners, which cannot stop the page from scrolling.
   useEffect(() => {
@@ -156,7 +179,11 @@ export function ModelViewer({ name }: { name: string }) {
           <ellipse cx="120" cy="198" rx="117.25" ry="24.25" pathLength="480" />
           <path d="m232 196 6 7 6-7" />
         </svg>
-        <img src={fallbackImage} alt={name} width={1200} height={1200} />
+        {/* Shown at 240px at most (.stage), so 1x, 2x and 3x WebP; the PNG is the fallback. The LCP element on load. */}
+        <picture>
+          <source type="image/webp" srcSet={`${fallbackWebp1x} 1x, ${fallbackWebp2x} 2x, ${fallbackWebp3x} 3x`} />
+          <img src={fallbackImage} alt={name} width={1200} height={1200} fetchPriority="high" />
+        </picture>
       </div>
 
       <div
@@ -170,7 +197,7 @@ export function ModelViewer({ name }: { name: string }) {
       >
         <SceneBoundary onError={() => setStatus('failed')}>
           <Suspense fallback={null}>
-            <Scene ref={scene} onReady={() => setStatus('ready')} />
+            {sceneStarted && <Scene ref={scene} onReady={() => setStatus('ready')} />}
           </Suspense>
         </SceneBoundary>
       </div>
