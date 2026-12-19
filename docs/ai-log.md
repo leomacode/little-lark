@@ -410,3 +410,10 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   and 393, the input stays 36px, a 6-digit value ends at 92px (suffix starts at 253/326), suffix unchanged, no horizontal
   overflow. The supplier text wraps at 393 too ("days" on line 2, 36 → 56px, icons centred); estimated one line from
   about 405px. Not yet re-tested on the iPhone.
+- iPhone bug (Leo, real device): the quantity input's initial focus opened the keyboard, and scrolling in the panel jumped
+  to the footer. On touch screens (`(hover: none) and (pointer: coarse)` via `matchMedia` when the panel opens) the heading
+  (`tabindex="-1"`, also announces the product name) now takes the initial focus; elsewhere the quantity input keeps it as
+  specified. Recorded under Deviations in plan.md. Checked in headless Chrome: 393 with touch emulation (media query matches)
+  → focus on the heading, no focus ring; 1440 → quantity input. Both: Tab cycles Close → quantity → supplier → Cancel →
+  Place reorder (plus Chrome's usual stop in the browser UI, the page stays inert), Esc closes, focus returns to the row
+  that opened it. Not yet re-tested on the iPhone.
