@@ -2,6 +2,11 @@
 
 Decisions and corrections from working with Claude Code, per step. Input for the README.
 
+## Setup
+
+- Before coding, I ran the Modern Web Guidance skill so Claude Code wrote the code to its standards from the start. It was
+  guidance, not a review tool; the later reviews, axe and Lighthouse checked the result.
+
 ## Step 1 – tokens, fonts, global styles
 
 - Generated `tokens.css` from the tables in `design-specs.md` with a throwaway script instead of typing it over, then
