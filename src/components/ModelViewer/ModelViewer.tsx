@@ -66,20 +66,23 @@ export function ModelViewer({ name }: { name: string }) {
   const failed = status === 'failed'
   // While loading and after a failure. aria-disabled, not disabled, so a focused control keeps the focus.
   const inactive = loading || failed
+  // The scene only while it is drawn: not while loading, after a failure or while the WebGL context is lost.
+  const liveScene = () => (status === 'ready' ? scene.current : null)
 
   // Every way of zooming ends here. Returns whether the zoom changed.
   function zoomTo(value: number) {
     const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value))
-    if (!scene.current || next === zoom.current) return false
+    const live = liveScene()
+    if (!live || next === zoom.current) return false
     zoom.current = next
-    scene.current.zoom(next)
+    live.zoom(next)
     setZoomLimit(next === MIN_ZOOM ? 'min' : next === MAX_ZOOM ? 'max' : null)
     return true
   }
 
   const handleWheel = useEffectEvent((event: WheelEvent) => {
     // Not cancelable: the page is already scrolling and the viewer only passes under the pointer.
-    if (!scene.current || !event.cancelable) return
+    if (!liveScene() || !event.cancelable) return
     // A pinch on a trackpad arrives as a wheel event with ctrlKey and much smaller steps.
     const changed = zoomTo(zoom.current * Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.002)))
     // At a limit the event is left alone, so the page scrolls. A pinch never zooms the page instead.
@@ -159,7 +162,7 @@ export function ModelViewer({ name }: { name: string }) {
       }
     }
     if (pointer.gesture === 'turn') {
-      scene.current?.drag((x - pointer.x) * RADIANS_PER_PIXEL)
+      liveScene()?.drag((x - pointer.x) * RADIANS_PER_PIXEL)
     }
     pointer.x = x
     pointer.y = y
@@ -197,14 +200,16 @@ export function ModelViewer({ name }: { name: string }) {
       >
         <SceneBoundary onError={() => setStatus('failed')}>
           <Suspense fallback={null}>
-            {sceneStarted && <Scene ref={scene} onReady={() => setStatus('ready')} />}
+            {sceneStarted && (
+              <Scene ref={scene} onReady={() => setStatus('ready')} onContextLost={() => setStatus('failed')} />
+            )}
           </Suspense>
         </SceneBoundary>
       </div>
 
       <div className={styles.zoom}>
         {/* aria-disabled at a limit, not disabled: a disabled button would drop the keyboard focus.
-            zoomTo() and the rotate handlers ignore the click without a scene or at a limit. */}
+            zoomTo() and the rotate handlers ignore the click unless the scene is drawn, and zoomTo() at a limit. */}
         <IconButton
           label="Zoom in"
           aria-disabled={inactive || zoomLimit === 'max' || undefined}
@@ -224,14 +229,14 @@ export function ModelViewer({ name }: { name: string }) {
         <IconButton
           label="Rotate left"
           aria-disabled={inactive || undefined}
-          onClick={() => scene.current?.turn(-TURN)}
+          onClick={() => liveScene()?.turn(-TURN)}
         >
           <RotateCcw />
         </IconButton>
         <IconButton
           label="Rotate right"
           aria-disabled={inactive || undefined}
-          onClick={() => scene.current?.turn(TURN)}
+          onClick={() => liveScene()?.turn(TURN)}
         >
           <RotateCw />
         </IconButton>
