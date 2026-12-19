@@ -7,7 +7,7 @@ Live demo: https://leomacode-little-lark-yecg-omega.vercel.app/
 
 ## Run locally
 
-Requires Node 22.13 or newer (`package.json` engines; `.nvmrc`: 22).
+Requires Node 22.13+ or 24+ (`package.json` engines; `.nvmrc`: 22).
 
 ```sh
 npm ci
@@ -21,7 +21,8 @@ npm run lint
 - **Vite 8, React 19, strict TypeScript (`strict: true`).** `npm run build` type-checks with `tsc -b` before Vite builds,
   so a type error fails the build.
 - **CSS Modules with design tokens.** All tokens live as CSS custom properties in `src/styles/tokens.css`, taken from
-  `docs/design-specs.md`; components use semantic tokens, never hard-coded colours.
+  `docs/design-specs.md`; components use semantic design tokens for design-system colours; the 3D viewer's shadow is a
+  component-specific value.
 - **Chart.** I chose a hand-built SVG chart instead of a chart library: it reproduces the measured curve from Figma and keeps
   text and strokes unscaled.
 - **React Three Fiber** for the 3D viewer. Loaded lazily so three.js doesn't delay the dashboard, and it draws only on demand,
@@ -51,16 +52,17 @@ docs/
 CLAUDE.md           rules for Claude Code
 ```
 
-## How I worked with Claude Code
+## How I worked with AI (Claude Code and Codex)
 
 Before writing any code, I set up the scope in the repo: the brief, an implementation plan with 15 small
 steps, and the design tokens. The Figma MCP hit its plan limit, so I extracted the colours, typography,
 spacing and effects by hand into `docs/design-specs.md`, and exported the screens as references.
 `CLAUDE.md` holds the rules Claude Code had to follow: stay within the step, use only the documented
 tokens, don't invent requirements, and never commit or push. For each step, Claude Code implemented it,
-I reviewed the changes and checked the result in the browser against the Figma exports, and then a
-fresh Claude Code session reviewed the step independently, so the code wasn't reviewed by the same session that wrote it. I decided which findings to fix, then
-committed and pushed myself. Every decision and correction is recorded in `docs/ai-log.md`.
+I reviewed the changes and checked the result in the browser against the Figma exports, and then
+independent reviews checked the step: a fresh Claude Code session and OpenAI Codex, which also reviewed the
+finished project, so the code wasn't reviewed by the session that wrote it. I decided which findings to fix, then
+committed and pushed myself. Decisions and corrections are recorded in `docs/ai-log.md`.
 
 Testing wasn't required, so I didn't add a test suite. Before coding, I ran the Modern Web Guidance skill,
 so Claude Code built the components to current accessibility and web standards from the start. I then
