@@ -58,6 +58,8 @@ export function ModelViewer({ name }: { name: string }) {
   const pointers = useRef(new Map<number, Pointer>())
   const loading = status === 'loading'
   const failed = status === 'failed'
+  // While loading and after a failure. aria-disabled, not disabled, so a focused control keeps the focus.
+  const inactive = loading || failed
 
   // Every way of zooming ends here. Returns whether the zoom changed.
   function zoomTo(value: number) {
@@ -175,19 +177,17 @@ export function ModelViewer({ name }: { name: string }) {
 
       <div className={styles.zoom}>
         {/* aria-disabled at a limit, not disabled: a disabled button would drop the keyboard focus.
-            zoomTo() ignores the click there. */}
+            zoomTo() and the rotate handlers ignore the click without a scene or at a limit. */}
         <IconButton
           label="Zoom in"
-          aria-disabled={loading || zoomLimit === 'max' || undefined}
-          disabled={failed}
+          aria-disabled={inactive || zoomLimit === 'max' || undefined}
           onClick={() => zoomTo(zoom.current + ZOOM_STEP)}
         >
           <ZoomIn />
         </IconButton>
         <IconButton
           label="Zoom out"
-          aria-disabled={zoomLimit === 'min' || undefined}
-          disabled={failed}
+          aria-disabled={inactive || zoomLimit === 'min' || undefined}
           onClick={() => zoomTo(zoom.current - ZOOM_STEP)}
         >
           <ZoomOut />
@@ -196,16 +196,14 @@ export function ModelViewer({ name }: { name: string }) {
       <div className={styles.rotate}>
         <IconButton
           label="Rotate left"
-          aria-disabled={loading || undefined}
-          disabled={failed}
+          aria-disabled={inactive || undefined}
           onClick={() => scene.current?.turn(-TURN)}
         >
           <RotateCcw />
         </IconButton>
         <IconButton
           label="Rotate right"
-          aria-disabled={loading || undefined}
-          disabled={failed}
+          aria-disabled={inactive || undefined}
           onClick={() => scene.current?.turn(TURN)}
         >
           <RotateCw />

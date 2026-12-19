@@ -167,7 +167,8 @@ Derived implementation decision, not Figma tokens:
 | Component | Hover | Pressed |
 | --- | --- | --- |
 | Primary button | `bg/accent-hover` | `--color-bg-accent-pressed`: 85% `bg/accent-hover` (#1D4ED8) + 15% `text/primary` (#16161F), mixed in sRGB, about #1C46BC |
-| Secondary button, icon button, select, filter tab, inactive nav item, table row, list item | `bg/hover` | `bg/muted` |
+| Secondary button, icon button, select, filter tab, inactive nav item | `bg/hover` | `bg/muted` |
+| Table row, list item | `bg/hover` | `bg/selected` (#EFF6FF). `text/warning` (#B45309) stock counts keep 4.61:1 (on `bg/muted` 4.35:1, below AA); a clearly visible press with no new token |
 | Active nav item, selected row | `bg/selected` | `bg/selected`, unchanged |
 
 Focus ring: 2px solid `border/focus`, directly outside the control.

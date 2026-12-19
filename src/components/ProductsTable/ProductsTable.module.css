@@ -114,8 +114,10 @@
     }
   }
 
-  &:active {
-    background: var(--color-bg-muted);
+  /* :has() also covers Space on the row's button, which marks only the button :active.
+     :not() keeps the selected row unchanged: :has() outranks [aria-current]. */
+  &:is(:active, :has(.button:active)):not([aria-current]) {
+    background: var(--color-bg-selected);
   }
 
   &[aria-current] {

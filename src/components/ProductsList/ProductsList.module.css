@@ -24,7 +24,7 @@
   }
 
   &:active {
-    background: var(--color-bg-muted);
+    background: var(--color-bg-selected);
   }
 
   &[aria-current] {

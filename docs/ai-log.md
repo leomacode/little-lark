@@ -352,3 +352,24 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   added edge cases and the data stays available through the point's accessible name and the hidden table.
 - S15-A002 fixed after all (reverses the freeze above): a mouse click, Enter or Space on a point only opens its tooltip,
   so it reopens after Esc while the point keeps focus; touch still toggles. Removed from Known limitations.
+- S15-A003: `text/warning` (#B45309) stock counts fell to 4.35:1 on the pressed `bg/muted` row. New derived token
+  `--color-bg-row-pressed` (50% `bg/hover` + 50% `bg/muted`, about #F2F2F7) for table rows and list items only; 50% is
+  the darkest whole-percent sRGB mix that keeps 4.5:1 (51% and above round to the same #F2F2F7 but compute below 4.5 before
+  rounding). `text/warning` unchanged; plan's state table updated. Measured in headless Chrome: 4.500:1 pressed at 1440
+  (table count) and 393 ("4 in stock"), hover 4.658:1. Press vs hover is visible in a 2x screenshot but subtle (1.03:1).
+- S15-A004: on model failure the viewer controls use `aria-disabled` (as while loading) instead of `disabled`.
+  Forced GLB failure (aborted request and HTTP 404, dev and production build) preserves keyboard focus and shows the
+  unavailable state. Chrome logs the expected model-loading error, which the error boundary catches. Normal operation
+  produces no unexpected application errors. At 1440 and 393 (Zoom in or Rotate left focused): all four controls stay
+  `aria-disabled`, Enter/Space do nothing.
+- S15-A005: the desktop pressed style also matches `.row:has(.button:active)`, so Space on a row's button shows it;
+  `:not([aria-current])` keeps the selected row's `bg/selected` (`:has()` would otherwise outrank it). Verified on all three
+  rows with Space, and on a row with `aria-current` forced (Space and mouse press stay #EFF6FF). Mobile Space already worked.
+- axe 0 violations at 1440 and 393, on normal load and with the failed viewer. Build and lint pass.
+- S15-A003 revised (Leo): table rows and list items now press to the existing `bg/selected` (#EFF6FF); the derived
+  `--color-bg-row-pressed` token is removed. Why: more contrast margin (`text/warning` 4.614:1 instead of 4.500:1), a
+  clearly visible press, no new token. Measured in headless Chrome: 4.614:1 pressed at 1440 (table count) and 393
+  ("4 in stock"); hover 4.658:1. Hover vs press differs by hue, not lightness (luminance ratio 1.01:1, the grey mix was
+  1.035:1), and reads clearly in a 2x screenshot. A pressed row looks like a selected one without the blue bar.
+  Re-checked: Space shows the press on all three desktop rows (A005); a row with `aria-current` stays #EFF6FF with its bar;
+  forced GLB failure keeps focus at 1440 and 393 (A004); axe 0 violations at 1440 and 393, normal and failed viewer.
