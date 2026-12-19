@@ -28,6 +28,10 @@
   }
 
   &::backdrop {
+    /* The largest viewport height, so the page never shows undimmed below the panel when iOS toolbars or the keyboard move
+       the visible area. The panel itself keeps inset: 0, so its footer stays above the toolbar. */
+    inset: 0 0 auto;
+    height: 100lvh;
     background: var(--color-bg-scrim);
     opacity: 0;
     transition:
@@ -95,6 +99,8 @@
   min-height: 0;
   padding: var(--space-5) var(--space-6);
   overflow-y: auto;
+  /* Scrolling past the end doesn't pass on to the page. */
+  overscroll-behavior: contain;
 }
 
 .stats {

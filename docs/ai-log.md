@@ -417,3 +417,14 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   → focus on the heading, no focus ring; 1440 → quantity input. Both: Tab cycles Close → quantity → supplier → Cancel →
   Place reorder (plus Chrome's usual stop in the browser UI, the page stays inert), Esc closes, focus returns to the row
   that opened it. Not yet re-tested on the iPhone.
+- iPhone bug (Leo, Safari and Chrome, WebKit; screenshot): with the keyboard open, scrolling moved the page behind the
+  full-width panel and the undimmed page showed below the footer. Fix, touch screens only (same `matchMedia` as the initial
+  focus): the body is pinned with `position: fixed; top: -scrollY` while the panel is open, and unpinned and scrolled back
+  (`behavior: 'instant'`) before `close()` returns the focus. Panel body `overscroll-behavior: contain`. Backdrop `100lvh`
+  from the top, so a moving visible area never shows the page undimmed; the panel stays `inset: 0`, because `lvh` would
+  put its footer under Safari's toolbar. Not on desktop: pinning moves the sticky sidebar, visible beside the 440px panel.
+  Initial focus on touch screens was already the heading (previous entry). Recorded under Deviations in plan.md.
+  Checked in headless Chrome: 393 touch, scrolled to 729: pinned at -729px, the row stays at 744, a wheel scroll over the
+  panel moves nothing, Esc restores 729 exactly and focuses the row. 1440: no body styles, scroll stays 138, focus on
+  quantity, then back to the row. Chrome can't reproduce the iOS keyboard or toolbars: the fix itself is not verified there.
+  Known trade-off: on an iPad at 1280 or wider (touch, desktop layout) the sticky sidebar jumps behind the scrim while open.

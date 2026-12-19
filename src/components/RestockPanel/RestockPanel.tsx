@@ -56,6 +56,7 @@ export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
     if (!open || !dialog) return
 
     const root = document.documentElement
+    const body = document.body
     // The table and the list each have a button for this product. Only the visible one can be focused or scrolled to.
     const rows = document.querySelectorAll<HTMLElement>(`[data-sku="${product.sku}"]`)
 
@@ -70,17 +71,27 @@ export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
       rows.forEach((row) => row.scrollIntoView({ block: 'nearest' }))
     }
 
+    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
+    // iOS still scrolls the page by touch despite overflow: hidden (global.css), most of all with the keyboard open, so on
+    // touch screens the body is pinned at its scroll position. Not on desktop: the sticky sidebar would jump behind the scrim.
+    const scrollY = window.scrollY
+    if (touch) Object.assign(body.style, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0' })
+
     keepScrollbarSpace()
     window.addEventListener('resize', handleResize)
     dialog.showModal()
     // showModal() focuses the close button, the first focusable element. The quantity is the first thing to fill in.
     // On touch screens that would open the on-screen keyboard, which covers the panel and makes iOS shift the layout, so
     // there the heading takes the focus and the keyboard opens only when the field is tapped.
-    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
     ;(touch ? headingRef.current : quantityRef.current)?.focus()
 
     return () => {
       window.removeEventListener('resize', handleResize)
+      // Unpin before close() returns the focus, so the row is back where it was.
+      if (touch) {
+        Object.assign(body.style, { position: '', top: '', left: '', right: '' })
+        window.scrollTo({ top: scrollY, behavior: 'instant' })
+      }
       // Also returns the focus to the row that opened the panel.
       dialog.close()
       root.style.scrollbarGutter = ''
