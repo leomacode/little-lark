@@ -279,3 +279,12 @@
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--color-border-default);
 }
+
+/* iOS Safari zooms the page when a focused field's text is under 16px, and the panel ends up zoomed and cut off. Only on iOS
+   (the only engine with -webkit-touch-callout), so user zoom stays allowed and other browsers keep the Figma 14px.
+   Only the size changes: the 20px line height keeps the controls at 36px. */
+@supports (-webkit-touch-callout: none) {
+  .control > :is(.input, .select) {
+    font-size: 16px;
+  }
+}

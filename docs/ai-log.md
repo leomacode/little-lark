@@ -402,3 +402,11 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   0.18/255 (was 0.5 with the 480). Local mobile Lighthouse (`vite preview`, uncompressed, not comparable to Vercel):
   before deferring 84 / LCP 3.6 s / TBT 190 ms (one run); after 96 / 2.3 s / 100–130 ms (two runs), CLS 0.
 - Production source maps on (`build.sourcemap: true`; the repo is public). Build emits `index-*.js.map` and `Scene-*.js.map`.
+- iPhone Safari bug (Leo, real device): focusing the quantity input on open made iOS auto-zoom (text under 16px), leaving
+  the panel zoomed and cut off. Fix without blocking user zoom: quantity input and supplier select are 16px only inside
+  `@supports (-webkit-touch-callout: none)` (iOS only; selector `.control > :is(.input, .select)` to beat the type class);
+  14px everywhere else. Only `font-size` changes, so the 20px line height keeps the controls at 36px. Recorded under
+  Deviations in plan.md. Checked in headless Chrome: computed 14px there (rule inactive); with the rule injected at 320
+  and 393, the input stays 36px, a 6-digit value ends at 92px (suffix starts at 253/326), suffix unchanged, no horizontal
+  overflow. The supplier text wraps at 393 too ("days" on line 2, 36 → 56px, icons centred); estimated one line from
+  about 405px. Not yet re-tested on the iPhone.
