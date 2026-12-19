@@ -191,7 +191,7 @@ export function ModelViewer({ name }: { name: string }) {
 
       <div
         ref={surface}
-        className={`${styles.scene} ${status === 'ready' ? styles.draggable : ''}`}
+        className={`${styles.scene} ${status === 'ready' ? styles.draggable : ''} ${failed ? styles.unavailable : ''}`}
         aria-hidden="true"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

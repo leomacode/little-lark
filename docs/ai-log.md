@@ -451,3 +451,11 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   scratch build: 393 x 852 → 852 x 393 with the panel open, Esc: the focused row at 846–937 in a 393-high viewport. Fixed:
   302–393, in view, also with reduced motion; 852 x 393 → 393 in view; no rotation at 393 and 1440: page doesn't move.
   Re-ran the earlier iOS checks (initial focus, body pin and restore, safe-area insets, 16px fields): unchanged.
+- S15-T001 follow-up (canvas over the fallback): after a context loss the canvas could keep showing over the fallback image.
+  While the status is `failed` the scene layer now gets `.unavailable`: `opacity: 0` (not `visibility`, so the canvas keeps
+  being composited and the first restored frame shows at once) and `pointer-events: none` on the layer and its descendants,
+  because React Three Fiber sets `pointer-events: auto` inline on its own wrapper (the first try missed it: the canvas was
+  still the hit target). The canvas stays mounted; the recovery logic is unchanged. Checked in headless Chrome at 1440 x 1024
+  and 393 x 852 with `WEBGL_lose_context`, recording both opacities on every animation frame: ready 1/0 → lost 0/1 (image
+  visible, "3D view unavailable", four controls `aria-disabled`, hit target the image layer) → restored 1/0 ("Drag to rotate",
+  same angle). One swap each way, no frame with both or neither shown; no page errors. Build and lint pass.
