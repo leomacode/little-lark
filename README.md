@@ -65,7 +65,8 @@ committed and pushed myself. Every decision and correction is recorded in `docs/
 Testing wasn't required, so I didn't add a test suite. Before coding, I ran the Modern Web Guidance skill,
 so Claude Code built the components to current accessibility and web standards from the start. I then
 verified the result with build and lint, manual checks at 320–1440 px with mouse, keyboard and touch,
-and axe and Lighthouse (Accessibility 100, 0 violations). The reviews still caught real problems, such
+axe (0 violations), and Lighthouse on the production site on 19 Dec (Performance / Accessibility / Best Practices:
+desktop 100 / 100 / 100, mobile 98 / 100 / 100). The reviews still caught real problems, such
 as a tooltip fix that hid the next chart point from the mouse at 1280 px, and a pressed row colour that dropped
 the low-stock text below WCAG AA. My own checks caught things the tools missed, like the supplier text
 not being vertically centred. Some decisions were mine rather than the AI's, such as the quantity limit,
