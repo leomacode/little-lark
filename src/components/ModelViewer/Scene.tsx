@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, use, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react'
+import { Suspense, use, useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react'
 import {
   BufferGeometry,
   CanvasTexture,
@@ -232,9 +232,35 @@ function Framing() {
   return null
 }
 
-export default function Scene({ onReady, ref }: SceneProps) {
+// The GPU can drop the WebGL context at any time (driver reset, too many contexts, a backgrounded tab on mobile). While it
+// is lost the viewer shows the unavailable state. three.js rebuilds its state on restore; the redraw requested here then
+// calls onReady from the shadow's onAfterRender, so the viewer is ready again only after a frame was actually drawn.
+function ContextLoss({ onLost }: { onLost: () => void }) {
+  const canvas = useThree((state) => state.gl.domElement)
+  const invalidate = useThree((state) => state.invalidate)
+
+  useEffect(() => {
+    // preventDefault() tells the browser the page can handle a restore; without it the context never comes back.
+    const lost = (event: Event) => {
+      event.preventDefault()
+      onLost()
+    }
+    const restored = () => invalidate()
+    canvas.addEventListener('webglcontextlost', lost)
+    canvas.addEventListener('webglcontextrestored', restored)
+    return () => {
+      canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('webglcontextrestored', restored)
+    }
+  }, [canvas, invalidate, onLost])
+
+  return null
+}
+
+export default function Scene({ onReady, onContextLost, ref }: SceneProps & { onContextLost: () => void }) {
   return (
     <Canvas camera={camera} frameloop="demand" flat>
+      <ContextLoss onLost={onContextLost} />
       <Framing />
       <ambientLight intensity={0.7} />
       <directionalLight position={direction(-30, 60)} intensity={3.6} />

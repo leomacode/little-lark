@@ -438,3 +438,24 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   Checked in headless Chrome with `Emulation.setSafeAreaInsetsOverride`: portrait 393 (bottom 34): body padding 0 0 34, panel
   0–852, footer padding 16/24/50; landscape 852 x 393 (sides 59, bottom 21): content clears the sides, footer 37 at the
   bottom; no insets and 1440: unchanged. Heading outline none; Tab to Close shows the 2px ring. Not verified on the iPhone.
+- S15-T001 (WebGL context loss): `ContextLoss` inside the canvas listens for `webglcontextlost` (calls `preventDefault()`,
+  needed for a restore, and sets the viewer to `failed`: fallback image, "3D view unavailable", controls `aria-disabled`) and
+  `webglcontextrestored` (`invalidate()`; the shadow's `onAfterRender` then sets `ready` after the first drawn frame).
+  Listeners removed on cleanup; the startup error boundary is unchanged. Zoom, rotate, drag and wheel now act only while the
+  status is `ready`; before, they only checked that a scene existed, which it still does while the context is lost.
+  Reproduced with `WEBGL_lose_context` in headless Chrome at 1440 and 393: lost → unavailable state, image visible, all four
+  controls `aria-disabled`, clicks and a drag change nothing; restored → "Drag to rotate", same angle and 1x zoom (canvas
+  differs only on anti-aliased edges, 0.4% of channels at 1440, none at 393), zoom works again; no page errors.
+- S15-T002 (row off screen after closing): the touch scroll lock stays. After unpinning, restoring scrollY and the focus,
+  the visible row is scrolled into view (`block: 'nearest'`) only if it is outside the viewport. Reproduced on master in a
+  scratch build: 393 x 852 → 852 x 393 with the panel open, Esc: the focused row at 846–937 in a 393-high viewport. Fixed:
+  302–393, in view, also with reduced motion; 852 x 393 → 393 in view; no rotation at 393 and 1440: page doesn't move.
+  Re-ran the earlier iOS checks (initial focus, body pin and restore, safe-area insets, 16px fields): unchanged.
+- S15-T001 follow-up (canvas over the fallback): after a context loss the canvas could keep showing over the fallback image.
+  While the status is `failed` the scene layer now gets `.unavailable`: `opacity: 0` (not `visibility`, so the canvas keeps
+  being composited and the first restored frame shows at once) and `pointer-events: none` on the layer and its descendants,
+  because React Three Fiber sets `pointer-events: auto` inline on its own wrapper (the first try missed it: the canvas was
+  still the hit target). The canvas stays mounted; the recovery logic is unchanged. Checked in headless Chrome at 1440 x 1024
+  and 393 x 852 with `WEBGL_lose_context`, recording both opacities on every animation frame: ready 1/0 → lost 0/1 (image
+  visible, "3D view unavailable", four controls `aria-disabled`, hit target the image layer) → restored 1/0 ("Drag to rotate",
+  same angle). One swap each way, no frame with both or neither shown; no page errors. Build and lint pass.

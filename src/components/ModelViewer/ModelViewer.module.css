@@ -83,6 +83,19 @@
   user-select: none;
 }
 
+/* After a context loss the canvas may still show the last frame over the fallback image. It stays mounted, so the
+   restored context can redraw; the first drawn frame sets the status to ready again and shows it. Opacity, not
+   visibility, so the browser keeps compositing the canvas and that frame appears at once. React Three Fiber sets
+   pointer-events: auto on its own wrapper, so the canvas has to be reached directly. */
+.unavailable {
+  opacity: 0;
+
+  &,
+  & * {
+    pointer-events: none;
+  }
+}
+
 .draggable {
   cursor: grab;
 

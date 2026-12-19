@@ -97,6 +97,11 @@ export function RestockPanel({ product, open, onClose }: RestockPanelProps) {
       root.style.scrollbarGutter = ''
       // That row is hidden if the layout changed at 1280px. Then the row in the other layout takes the focus.
       if (!document.activeElement?.matches('[data-sku]')) rows.forEach((row) => row.focus())
+      // The restored scroll position can leave the row off screen, e.g. after rotating the phone while the body was pinned.
+      // Scroll only then, so the page doesn't move when the row is already visible.
+      const row = [...rows].find((candidate) => candidate.checkVisibility())
+      const rect = row?.getBoundingClientRect()
+      if (row && rect && (rect.top < 0 || rect.bottom > window.innerHeight)) row.scrollIntoView({ block: 'nearest' })
     }
   }, [open, product])
 
