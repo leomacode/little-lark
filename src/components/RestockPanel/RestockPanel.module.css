@@ -6,7 +6,9 @@
   max-width: none;
   height: auto;
   max-height: none;
-  padding: 0;
+  /* Full width below 1280px: the panel reaches the screen edges (viewport-fit=cover), its content stays clear of the notch
+     in landscape. The footer adds the bottom inset itself, so its background runs under the home indicator. */
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   border: 0;
   overflow: hidden;
   background: var(--color-bg-surface);
@@ -22,6 +24,7 @@
   @media (min-width: 1280px) {
     inset: var(--space-3) var(--space-3) var(--space-3) auto;
     width: var(--size-panel);
+    padding: 0;
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-xl);
     transform: translateX(calc(100% + var(--space-3)));
@@ -87,6 +90,11 @@
 
 .description {
   color: var(--color-text-secondary);
+}
+
+/* Focused by script on touch screens (tabindex="-1") so no keyboard opens. Not a control and not in the tab order, so no ring. */
+.heading > h2:focus {
+  outline: none;
 }
 
 .closeIcon {
@@ -282,7 +290,7 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--color-border-default);
 }
 

@@ -428,3 +428,13 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   panel moves nothing, Esc restores 729 exactly and focuses the row. 1440: no body styles, scroll stays 138, focus on
   quantity, then back to the row. Chrome can't reproduce the iOS keyboard or toolbars: the fix itself is not verified there.
   Known trade-off: on an iPad at 1280 or wider (touch, desktop layout) the sticky sidebar jumps behind the scrim while open.
+- iPhone follow-up (Leo, screenshot; no keyboard on open now): (1) the script-focused heading showed the blue ring. It is now
+  `outline: none` for that heading only; real controls keep the ring. (2) A light-grey strip showed below the panel footer.
+  Cause: the viewport meta had no `viewport-fit=cover`, so iOS kept the page out of the home-indicator area (painted in the
+  page background) and `env(safe-area-inset-bottom)` was 0. Fix: `viewport-fit=cover`; the safe-area insets as body padding,
+  so the page stays where it was, also in landscape; the full-width panel (`inset: 0`, kept, follows the visible area; `lvh`
+  would hide the footer under the toolbar) pads its content by the side insets and its footer by the bottom inset, so the
+  panel background runs to the bottom edge with the buttons above the home indicator. Recorded under Deviations in plan.md.
+  Checked in headless Chrome with `Emulation.setSafeAreaInsetsOverride`: portrait 393 (bottom 34): body padding 0 0 34, panel
+  0–852, footer padding 16/24/50; landscape 852 x 393 (sides 59, bottom 21): content clears the sides, footer 37 at the
+  bottom; no insets and 1440: unchanged. Heading outline none; Tab to Close shows the 2px ring. Not verified on the iPhone.
