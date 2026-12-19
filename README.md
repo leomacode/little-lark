@@ -9,19 +9,36 @@ The demo uses fixed data. Placing a reorder closes the panel without changing st
 
 ## Run locally
 
-Use npm with Node.js 22 (minimum 22.13) or Node.js 24 and above. The [`.nvmrc`](.nvmrc) selects Node.js 22.
+Requires Node 22.13+ or 24+ (check with `node -v`). With nvm, run `nvm use` to switch to the version in
+[`.nvmrc`](.nvmrc).
+
+1. Clone the repository and go into the folder:
+
+   ```sh
+   git clone https://github.com/leomacode/little-lark.git
+   cd little-lark
+   ```
+
+2. Install dependencies:
+
+   ```sh
+   npm ci
+   ```
+
+3. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+   Then open the URL it prints (by default http://localhost:5173). Stop it with Ctrl+C.
+
+Other commands (run them separately, not while the dev server is running in the same terminal):
 
 ```sh
-npm ci
-npm run dev
-```
-
-Open the local URL printed by Vite. To check the production build, run these commands in a second terminal.
-
-```sh
-npm run lint
-npm run build    # type-check and build into dist/
+npm run build    # type-check and production build into dist/
 npm run preview  # serve the production build locally
+npm run lint
 ```
 
 ## Stack and why
