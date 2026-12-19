@@ -194,9 +194,13 @@ export function SalesChartCard() {
                   }}
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
-                  // A tap opens the tooltip, or closes it when it was already open. Hover and focus handle the rest.
+                  // A tap opens the tooltip, or closes it when it was already open. A mouse click, Enter or Space
+                  // only opens it: that reopens a tooltip closed with Esc while the point keeps the focus.
                   onClick={() => {
-                    if (tapWasOpen.current === null) return
+                    if (tapWasOpen.current === null) {
+                      setActive(i)
+                      return
+                    }
                     setActive(tapWasOpen.current ? null : i)
                     tapWasOpen.current = null
                   }}

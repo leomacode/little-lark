@@ -350,3 +350,5 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   buttons share the zoom buttons' disabled look; the 40% style now covers every `aria-disabled` viewer button.
 - S15-A002 not fixed, recorded under Known limitations: the tooltip logic is frozen, because each earlier tooltip fix
   added edge cases and the data stays available through the point's accessible name and the hidden table.
+- S15-A002 fixed after all (reverses the freeze above): a mouse click, Enter or Space on a point only opens its tooltip,
+  so it reopens after Esc while the point keeps focus; touch still toggles. Removed from Known limitations.
