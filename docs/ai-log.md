@@ -343,3 +343,6 @@ Decisions and corrections from working with Claude Code, per step. Input for the
   initial focus may open the keyboard at once; no nav landmark on mobile (menu visual only); the Inventory link's focus
   ring is offset 1px (browser default for links); Lighthouse performance on the dev server isn't representative.
   Not verified: real screen reader, real touch devices, forced colours.
+- S15-V001: viewer controls with `aria-disabled` (loading, zoom limits) no longer show hover or pressed backgrounds; the
+  override sits in ModelViewer.module.css, so the visual-only menu button keeps its states. Verified loading, zoom out at 1x,
+  zoom in at 2x (focus and full ring kept) and the menu at 393.

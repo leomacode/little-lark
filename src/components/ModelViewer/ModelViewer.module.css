@@ -11,6 +11,12 @@
     flex: 1;
     height: auto;
   }
+
+  /* Controls that can't act (loading, zoom limit) keep IconButton's resting background on hover and press.
+     Here, not in IconButton: the visual-only menu button keeps its states. Outranks IconButton's :hover:enabled. */
+  & button[aria-disabled='true']:is(:hover, :active) {
+    background: var(--color-bg-surface);
+  }
 }
 
 /* 240px in both exports, centred 10px above the middle. Shrinks with the shorter viewer on low screens. */
