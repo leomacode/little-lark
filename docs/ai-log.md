@@ -1,6 +1,6 @@
 # AI log
 
-Decisions and corrections from working with Claude Code, per step. Input for the README.
+Decisions and corrections from working with Claude Code, with independent reviews from Codex, per step. Input for the README.
 
 ## Setup
 
