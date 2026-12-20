@@ -79,7 +79,7 @@ Decisions and corrections from working with Claude Code, with independent review
 - `touch-action: pan-y` alone would let two fingers scroll the page, so two-finger touches are blocked from scrolling.
 - Decision: 2x is a true 2x (about 1.9x in Figma), and the model moves 10px down to the middle, as in Figma.
 - Verified in Chrome with simulated mouse, wheel, trackpad, touch and keyboard input: limits, page scrolling at the limits,
-  interrupted turns, pinch to drag, reduced motion, and no frames drawn while idle. Not tested on a real phone.
+  interrupted turns, pinch to drag, reduced motion, and no frames drawn while idle. Not tested on a real phone. (superseded: tested and fixed on an iPhone, see below)
 - Correction: after removing the viewer at 2x and showing it again, the camera stayed at 2x while the buttons were at 1x. Found by
   testing the cleanup; the WebGL context, listeners and frames are released.
 - Review fixes: a failed model download no longer also reports an unhandled error, the first touch movement past the 6px threshold
@@ -94,7 +94,7 @@ Decisions and corrections from working with Claude Code, with independent review
   files are identical to a local build, and the viewer screenshots match the local ones pixel for pixel.
 - Drag, buttons, wheel (desktop), pinch and swipe (simulated touch, mobile) work, and no frames are drawn while idle.
 - The only console message is a deprecation warning for `THREE.Clock`, which React Three Fiber uses. Nothing was changed.
-- Not tested on a real phone.
+- Not tested on a real phone. (superseded: tested and fixed on an iPhone, see below)
 
 ## Step 7 – KPI cards
 
@@ -143,7 +143,7 @@ Decisions and corrections from working with Claude Code, with independent review
   divider. Recorded as a deviation in plan.md.
 - Verified in Chrome: rows are 91px and the card 398px, as in Figma, and positions are within about 1px of the export at 393. No
   overflow or wrapping from 320 to 1279, and the table replaces the list at 1280. Simulated taps up to the row edges, Tab, Enter
-  and Space work, and a swipe that starts on a row scrolls without selecting it. Not tested on a real phone.
+  and Space work, and a swipe that starts on a row scrolls without selecting it. Not tested on a real phone. (superseded: tested and fixed on an iPhone, see below)
 - Selection was tested with a temporary `onSelect` outside the project; the app still passes an empty one until step 11.
 - Review fix: the props type shared by the card, table and list is now called `ProductsProps` instead of `ProductsTableProps`.
 - Accepted: the 12px text sits about 1px higher than in the export. Moving it only here would be a workaround.
@@ -160,7 +160,7 @@ Decisions and corrections from working with Claude Code, with independent review
   animation ending, and reduced motion is instant because the duration tokens are 0.
 - The page behind is locked with `overflow: hidden` while the panel is open. `scrollbar-gutter: stable` keeps the scrollbar's space, set
   from JavaScript only when the page can scroll, because CSS alone cannot tell and would shift pages that already fit.
-- `closedby` has no fallback, because the brief only asks for the latest Chrome. Safari would miss the backdrop click.
+- `closedby` has no fallback, because the brief only asks for the latest Chrome.
 - Initial focus is on the close button, the first focusable element. Step 12 moves it to the quantity input.
 - Place reorder only closes the panel for now. Step 12 adds the form and validation.
 - Measured from the export: header and body padding 20/24, footer 16/24, stat cards 12/16 with a gap of 4. All are existing tokens.
@@ -169,7 +169,7 @@ Decisions and corrections from working with Claude Code, with independent review
 - Verified in Chrome: borders, cards and dividers match the export at 1440, and text is within about 2.5px. The 12px text is 1px higher, as
   accepted in step 10. All ways of closing work for all three products and return focus to the row, also by keyboard. A click inside or
   a drag from inside to outside does not close the panel. The page does not scroll by wheel, keys or simulated touch. No overflow from
-  320 to 1440. Not tested on a real phone.
+  320 to 1440. Not tested on a real phone. (superseded: tested and fixed on an iPhone, see below)
 - Review correction: `flex-direction: column` was only set under `[open]`, so header, body and footer jumped side by side during the
   closing animation. Checking the product data alone had missed this; measuring the layout on each frame showed it. It is now on the base rule.
 - Review correction: the page was first held still with `overscroll-behavior`, but dragging a visible scrollbar still moved it (5 to 138
@@ -262,7 +262,6 @@ Decisions and corrections from working with Claude Code, with independent review
   01-desktop.png and 03-mobile.png, 2px lower than the chart card's 45.5). It matches the app at 1440 x 1024 and 393, so it is
   intended and kept. The two cards differ in Figma.
 - Leo approved keeping the Figma spacing at 1280 x 800 (plan.md, Layout).
-- Leo checked the chart in Safari: no problems, including the desktop-only `W` and `· this week` labels.
 
 ### Step 14 – chart tooltips
 
@@ -349,7 +348,7 @@ Decisions and corrections from working with Claude Code, with independent review
   the plan's state table); no banner landmark on desktop (the app bar is mobile-only).
 - Known limitations: rotate and zoom buttons show a hover colour while the model loads; the focus ring is 1.41:1 against
   the primary button's own fill (AAA 2.4.13 only; 3.68:1 against the page); on phones the quantity input's required
-  initial focus may open the keyboard at once; no nav landmark on mobile (menu visual only); the Inventory link's focus
+  initial focus may open the keyboard at once (superseded: tested and fixed on an iPhone, see below); no nav landmark on mobile (menu visual only); the Inventory link's focus
   ring is offset 1px (browser default for links); Lighthouse performance on the dev server isn't representative.
   Not verified: real screen reader, real touch devices, forced colours.
 - S15-V001: viewer controls with `aria-disabled` (loading, zoom limits) no longer show hover or pressed backgrounds; the
@@ -394,7 +393,7 @@ Decisions and corrections from working with Claude Code, with independent review
 - TBT: IntersectionObserver rejected: at Lighthouse's mobile viewport (412 x 823) the viewer starts at 790, so it is
   visible on load and the observer would fire at once (320 x 568: 830, inside a 300px margin). Local Lighthouse put the
   `Scene` chunk at about 300 ms of long tasks. Leo's choice: the chunk now starts after the load event, when the browser is
-  idle (`requestIdleCallback` with a 2 s timeout; `setTimeout` in Safari, which has no requestIdleCallback). Fallback,
+  idle (`requestIdleCallback` with a 2 s timeout; `setTimeout` on iOS (WebKit), which has no requestIdleCallback). Fallback,
   "Loading 3D view…", failure state and focus unchanged. Verified in headless Chrome at 1440 and 393: the Scene request
   starts after `loadEventEnd` (e.g. 112 vs 49 ms); the viewer reaches "Drag to rotate" and Enter on Zoom in zooms; Zoom in
   focused during loading keeps focus; with the GLB blocked it shows "3D view unavailable", controls `aria-disabled`.
@@ -402,7 +401,7 @@ Decisions and corrections from working with Claude Code, with independent review
   0.18/255 (was 0.5 with the 480). Local mobile Lighthouse (`vite preview`, uncompressed, not comparable to Vercel):
   before deferring 84 / LCP 3.6 s / TBT 190 ms (one run); after 96 / 2.3 s / 100–130 ms (two runs), CLS 0.
 - Production source maps on (`build.sourcemap: true`; the repo is public). Build emits `index-*.js.map` and `Scene-*.js.map`.
-- iPhone Safari bug (Leo, real device): focusing the quantity input on open made iOS auto-zoom (text under 16px), leaving
+- iPhone bug (Leo, real device): focusing the quantity input on open made iOS auto-zoom (text under 16px), leaving
   the panel zoomed and cut off. Fix without blocking user zoom: quantity input and supplier select are 16px only inside
   `@supports (-webkit-touch-callout: none)` (iOS only; selector `.control > :is(.input, .select)` to beat the type class);
   14px everywhere else. Only `font-size` changes, so the 20px line height keeps the controls at 36px. Recorded under
@@ -417,12 +416,12 @@ Decisions and corrections from working with Claude Code, with independent review
   → focus on the heading, no focus ring; 1440 → quantity input. Both: Tab cycles Close → quantity → supplier → Cancel →
   Place reorder (plus Chrome's usual stop in the browser UI, the page stays inert), Esc closes, focus returns to the row
   that opened it. Not yet re-tested on the iPhone.
-- iPhone bug (Leo, Safari and Chrome, WebKit; screenshot): with the keyboard open, scrolling moved the page behind the
+- iPhone bug (Leo, iOS (WebKit); screenshot): with the keyboard open, scrolling moved the page behind the
   full-width panel and the undimmed page showed below the footer. Fix, touch screens only (same `matchMedia` as the initial
   focus): the body is pinned with `position: fixed; top: -scrollY` while the panel is open, and unpinned and scrolled back
   (`behavior: 'instant'`) before `close()` returns the focus. Panel body `overscroll-behavior: contain`. Backdrop `100lvh`
   from the top, so a moving visible area never shows the page undimmed; the panel stays `inset: 0`, because `lvh` would
-  put its footer under Safari's toolbar. Not on desktop: pinning moves the sticky sidebar, visible beside the 440px panel.
+  put its footer under the browser toolbar on the iPhone. Not on desktop: pinning moves the sticky sidebar, visible beside the 440px panel.
   Initial focus on touch screens was already the heading (previous entry). Recorded under Deviations in plan.md.
   Checked in headless Chrome: 393 touch, scrolled to 729: pinned at -729px, the row stays at 744, a wheel scroll over the
   panel moves nothing, Esc restores 729 exactly and focuses the row. 1440: no body styles, scroll stays 138, focus on

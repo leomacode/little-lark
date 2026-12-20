@@ -3,15 +3,6 @@
 Status: **implemented.** Requirements live in `brief.md`; this file holds the verified
 Figma findings, decisions and build order. Approved deviations listed here win over the Figma exports.
 
-## Inputs still needed
-
-None.
-
-Available: the Components page export, `docs/figma/components.png`. It covers component states, the input
-error and disabled variants, selected product rows, and all eight viewer angles at 1x and 2x zoom.
-
-No Figma MCP or Chrome access. Anything missing from these inputs is a question, not a guess.
-
 ## Verified Figma findings
 
 Read from layer metadata, frame notes and the exports in `docs/figma/`. Sizes in px. All design tokens,
@@ -191,9 +182,9 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 | Above 480px (undesigned range) the filter control is capped instead of stretching to the full width; 320–480 stays full width as designed. | Brief and designer note specify full width only for 320–480 |
 | Added pressed and focus states | Required by the brief, missing in Figma |
 | Added viewer loading and failure states | Missing in Figma |
-| iOS only (`@supports (-webkit-touch-callout: none)`): quantity input and supplier select text 16px instead of 14px. Elsewhere 14px as in Figma. On iOS the supplier text wraps to two lines below about 405px (36 → 56px) | Prevent auto-zoom: iOS Safari zooms the page when a focused field's text is under 16px, which left the panel zoomed and cut off. User zoom stays allowed (no `maximum-scale`/`user-scalable`) |
+| iOS only (`@supports (-webkit-touch-callout: none)`): quantity input and supplier select text 16px instead of 14px. Elsewhere 14px as in Figma. On iOS the supplier text wraps to two lines below about 405px (36 → 56px) | Prevent auto-zoom: iOS (WebKit) zooms the page when a focused field's text is under 16px, which left the panel zoomed and cut off. User zoom stays allowed (no `maximum-scale`/`user-scalable`) |
 | Touch screens only (`(hover: none) and (pointer: coarse)`, checked with `matchMedia` on open): the restock panel's initial focus is on its heading (`tabindex="-1"`) instead of the quantity input. Elsewhere it stays on quantity | Focusing the input opens the on-screen keyboard, which covers the panel and makes iOS shift the layout (scrolling in the panel jumped to the footer) |
-| Touch screens only: while the restock panel is open the body is pinned (`position: fixed`, `top: -scrollY`) and the scroll position restored on close; the panel's scrolling area has `overscroll-behavior: contain`; the backdrop is `100lvh` tall. The panel keeps `inset: 0` | iOS (Safari and Chrome, WebKit) scrolled the page behind the panel despite `overflow: hidden`, and showed the undimmed page below the footer with the keyboard open. Desktop keeps `overflow: hidden` only, because pinning would make the sticky sidebar jump behind the scrim |
+| Touch screens only: while the restock panel is open the body is pinned (`position: fixed`, `top: -scrollY`) and the scroll position restored on close; the panel's scrolling area has `overscroll-behavior: contain`; the backdrop is `100lvh` tall. The panel keeps `inset: 0` | iOS (WebKit) scrolled the page behind the panel despite `overflow: hidden`, and showed the undimmed page below the footer with the keyboard open. Desktop keeps `overflow: hidden` only, because pinning would make the sticky sidebar jump behind the scrim |
 | `viewport-fit=cover` with the safe-area insets as body padding (the page stays inside the safe area as before); the full-width restock panel reaches the screen edges, pads its content by the side insets and its footer by the bottom inset. No focus ring on the panel heading, which is focused by script on touch screens (`tabindex="-1"`, not a control) | On iPhones a light-grey strip of page background showed below the panel footer: without `viewport-fit=cover` iOS keeps the page out of the home-indicator area and `env(safe-area-inset-*)` is 0 |
 
 ## Known limitations
@@ -223,7 +214,7 @@ Approved dependencies, installed only in the step that needs them:
 ## Build order
 
 Each step covers desktop and mobile, ends with build, lint and a visual check, then stops for review.
-After each step, add the task report's point 6 (AI decisions and corrections) to docs/ai-log.md.
+After each step, add the task report's point 7 (AI decisions and corrections) to docs/ai-log.md.
 
 1. Tokens, fonts and global styles; replace the remaining Vite template styles.
 2. Data and shared functions.
@@ -251,19 +242,10 @@ After each step, add the task report's point 6 (AI decisions and corrections) to
 
 On top of the verification checklist in `design-specs.md`:
 
-- [ ] `npm ci` succeeds on a fresh clone.
-- [ ] Production loads the GLB and images without console errors.
-- [ ] The layout switches cleanly between 1279 and 1280.
-- [ ] The whole app works by keyboard; focus returns to the selected product when the panel closes.
-- [ ] The viewer stops rendering when idle; loading and failure states work.
-- [ ] Vertical swipes over the viewer scroll the page.
-- [ ] README covers everything listed under Deliverables in `brief.md`.
-
-## Schedule
-
-- Thu 17 Dec: steps 1–6b (foundation, components, shell, 3D viewer, first production check)
-- Fri 18 Dec: steps 7–14 (KPI cards, products, restock panel, chart, tooltips). Feature complete.
-- Sat 19 Dec: step 15 (final widths check) and polish
-- Sun 20 Dec: README, fresh install with npm ci, delivery
-
-Deadline: Monday 21 December, afternoon.
+- [x] `npm ci` succeeds on a fresh clone.
+- [x] Production loads the GLB and images without console errors.
+- [x] The layout switches cleanly between 1279 and 1280.
+- [x] The whole app works by keyboard; focus returns to the selected product when the panel closes.
+- [x] The viewer stops rendering when idle; loading and failure states work.
+- [x] Vertical swipes over the viewer scroll the page.
+- [x] README covers everything listed under Deliverables in `brief.md`.
