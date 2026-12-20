@@ -9,7 +9,7 @@ The demo uses fixed data. Placing a reorder closes the panel without changing st
 
 ## Run locally
 
-Requires Node 22.13+ or 24+ (check with `node -v`). With nvm, run `nvm use` to switch to the version in
+Requires Node.js 22 (22.13 or later) or Node.js 24+; Node 23 is not supported (check with `node -v`). With nvm, run `nvm use` to switch to the version in
 [`.nvmrc`](.nvmrc).
 
 1. Clone the repository and go into the folder:
@@ -33,13 +33,15 @@ Requires Node 22.13+ or 24+ (check with `node -v`). With nvm, run `nvm use` to s
 
    Then open the URL it prints (by default http://localhost:5173). Stop it with Ctrl+C.
 
-Other commands (run them separately, not while the dev server is running in the same terminal):
+Other commands (stop the dev server first, or use another terminal):
 
 ```sh
+npm run lint
 npm run build    # type-check and production build into dist/
 npm run preview  # serve the production build locally
-npm run lint
 ```
+
+Preview needs a successful build and keeps the terminal busy until you press Ctrl+C.
 
 ## Stack and why
 

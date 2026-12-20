@@ -1,6 +1,6 @@
 # Little Lark – plan
 
-Status: **approved. Implementation starts only when Leo says go.** Requirements live in `brief.md`; this file holds the verified
+Status: **implemented.** Requirements live in `brief.md`; this file holds the verified
 Figma findings, decisions and build order. Approved deviations listed here win over the Figma exports.
 
 ## Inputs still needed
@@ -198,7 +198,7 @@ Focus ring: 2px solid `border/focus`, directly outside the control.
 
 ## Known limitations
 
-- 3D chunk > 500 kB (three.js), lazy-loaded separately from the main bundle, so it doesn't affect initial load.
+- 3D chunk > 500 kB (three.js), lazy-loaded in a separate chunk after the page loads (using browser idle time where available), so it stays out of the main bundle.
 - Console warning "THREE.Clock: This module has been deprecated": dependency deprecation warning from R3F internals, no functional
   impact. `@react-three/fiber` 9.8.2 creates a `THREE.Clock` in its store; three 0.187 warns about it (deprecated in r183).
 
