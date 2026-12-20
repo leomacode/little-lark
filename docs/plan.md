@@ -59,7 +59,7 @@ including colours and shadows, are in `design-specs.md`.
   776 high, so a chart row that avoids all scrolling would be 242. That is too small for the viewer.
 - The 380 minimum applies to the whole chart row (both cards). The 3D area fills the height left in its card.
 - The chart row therefore shrinks from 466 to a minimum of **380**, leaving about 138 of scrolling at
-  1280 x 800. Provisionally accepted.
+  1280 x 800.
 - Step 13 checked tighter vertical gaps with existing spacing tokens. Measured at 1280 x 800: 138 of scrolling. The
   tightest token-based option (section gaps 16 → 12, main padding 16 → 12, page inset 12 → 8) saves 28, leaving 110.
   Approved: keep the Figma spacing and accept 138 of scrolling at 1280 x 800, because tightening saves only 28px and
@@ -120,7 +120,8 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 ### Viewer
 
 - Model and fallback image are imported from `src/assets`; the model uses `?url`.
-- Loaded lazily, so three.js does not delay the dashboard.
+- Loaded lazily: three.js is a separate chunk, requested after the page's load event when the browser is idle, so it is not
+  part of the initial bundle.
 - Loading: 0° render. Failure (including no WebGL): the same render, the message "3D view unavailable" and all viewer controls disabled.
 - A zoom button at its limit uses the grey state from the design.
 - Zoom buttons change zoom by 0.25x per click. Buttons, scroll and pinch share the same 1x–2x limits.
@@ -141,7 +142,8 @@ reference size 20 x 20, stroke 1.75 (group name "Icons · 20px · stroke 1.75"),
 
 - Tooltip content is specified in `brief.md`. The shared `weekChange` function calculates the percentage.
 - Tooltips are centred above their point and kept inside the chart. W48 keeps its left-side position from the
-  desktop reference, on mobile too.
+  desktop reference, on mobile too. Below 1280, a tooltip flips below its point when the sticky app bar would cover it,
+  clamped so it stays inside the card.
 
 ### Interaction states
 
@@ -162,7 +164,9 @@ Derived implementation decision, not Figma tokens:
 | Table row, list item | `bg/hover` | `bg/selected` (#EFF6FF). `text/warning` (#B45309) stock counts keep 4.61:1 (on `bg/muted` 4.35:1, below AA); a clearly visible press with no new token |
 | Active nav item, selected row | `bg/selected` | `bg/selected`, unchanged |
 
-Focus ring: 2px solid `border/focus`, directly outside the control.
+Focus ring: 2px solid `border/focus`, directly outside the control. Exceptions: inside the box for the quantity input,
+supplier select and its options (as in the references), and for table rows and list items (outside would cover their
+neighbours); none on the panel heading (focused by script, not a control); the Inventory link keeps the browser's 1px offset.
 
 - Inactive nav items and filter tabs have hover and focus states but no action.
 - Inventory has `aria-current="page"`.
@@ -209,7 +213,7 @@ Approved dependencies, installed only in the step that needs them:
 
 - Step 1: `@fontsource/playfair-display`, `@fontsource/lato`.
 - Step 3: `lucide-react`.
-- Step 6: `three`, `@react-three/fiber`, `@types/three`; `@react-three/drei` only if needed.
+- Step 6: `three`, `@react-three/fiber`, `@types/three`. `@react-three/drei` was not needed and is not installed.
 
 ## Build order
 
@@ -223,7 +227,7 @@ After each step, add the task report's point 7 (AI decisions and corrections) to
 5. Best seller card with the static render, checked at card heights 466 and 380 and on mobile.
 6. 3D viewer: model, rotate, zoom, gestures, loading, failure. Early because it carries the greatest technical risk.
    Use `frameloop="demand"`. Request a redraw on drag, zoom and each animation frame until the turn ends.
-   Keep the drag angle in a ref. Install `@react-three/drei` only if the ground shadow needs it.
+   Keep the drag angle in a ref. (`@react-three/drei` turned out not to be needed.)
    - 6b. Production check. Leo commits and pushes; Vercel deploys on push. Once the deployment has finished, Leo gives the
      production URL. Then verify the production app, GLB loading, asset paths and the browser console.
      Claude never triggers a deployment.

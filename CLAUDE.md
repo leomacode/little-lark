@@ -15,7 +15,8 @@
 ## Stack
 
 - Vite, React, strict TypeScript and CSS Modules; CSS custom properties for design tokens.
-- React Three Fiber for the 3D viewer (drei only if step 6 needs it). Hand-built SVG chart.
+- React Three Fiber and Three.js for the 3D viewer. The built-in GLTFLoader and custom scene geometry cover the
+  requirements without drei. Hand-built SVG chart.
 - lucide-react for standard icons: reference size 20px, stroke 1.75 (stroke setting decided in docs/plan.md).
   Verify rendered appearance and component-specific sizes against the exports.
   Custom graphics: recreate only those approved in docs/plan.md, matched to the exports. Ask about any other unmatched icon.

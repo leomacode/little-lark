@@ -2,10 +2,13 @@
 
 Decisions and corrections from working with Claude Code, with independent reviews from Codex, per step. Input for the README.
 
+This is a chronological record: an entry describes the code at that point, and later entries may change it. For the
+current implementation, see `plan.md` (Decisions and Deviations) and the code.
+
 ## Setup
 
-- Before coding, I ran the Modern Web Guidance skill so Claude Code wrote the code to its standards from the start. It was
-  guidance, not a review tool; the later reviews, axe and Lighthouse checked the result.
+- Before coding, I ran the Modern Web Guidance skill so Claude Code started from current web platform recommendations. It was
+  guidance, not a guarantee or a review tool; the later reviews, axe and Lighthouse checked the result.
 - The Figma MCP hit the Starter plan limit, so I extracted the tokens manually into `docs/design-specs.md`.
 
 ## Step 1 – tokens, fonts, global styles
