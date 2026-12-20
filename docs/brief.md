@@ -161,4 +161,4 @@ Search, notifications and the Revenue tab are not in any screen: leave them out 
 ## Deliverables
 
 Repo link + README (how to run, 1–2 paragraphs on process, choices, Claude Code use,
-what I'd improve). Live demo optional. Send to s.pillai@ridder.com by Mon 21 Dec, afternoon.
+what I'd improve). Live demo optional. Send by email by Mon 21 Dec, afternoon.
