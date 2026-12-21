@@ -13,6 +13,12 @@
     border-radius: var(--radius-xl);
     background: var(--color-bg-surface);
   }
+
+  /* Follows the compact page inset in App.module.css. */
+  @media (min-width: 1280px) and (max-height: 937px) {
+    top: var(--space-2);
+    height: calc(100dvh - 2 * var(--space-2));
+  }
 }
 
 .brand,
