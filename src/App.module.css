@@ -6,6 +6,11 @@
     gap: var(--space-3);
     padding: var(--space-3);
   }
+
+  /* Experiment: compact desktop for windows too low for the layout above (938px). Fits 1280 x 800 without scrolling. */
+  @media (min-width: 1280px) and (max-height: 937px) {
+    padding-block: var(--space-2);
+  }
 }
 
 .main {
@@ -16,6 +21,11 @@
 
   @media (min-width: 1280px) {
     padding-inline: var(--space-5);
+  }
+
+  @media (min-width: 1280px) and (max-height: 937px) {
+    gap: var(--space-3);
+    padding-block: var(--space-3);
   }
 }
 
@@ -28,5 +38,10 @@
   @media (min-width: 1280px) {
     grid-template-columns: minmax(0, 1fr) 320px;
     height: clamp(380px, 100dvh - 558px, 466px);
+  }
+
+  /* Compact: everything else takes 472px, so the row is 328px at 800px high. */
+  @media (min-width: 1280px) and (max-height: 937px) {
+    height: clamp(328px, 100dvh - 472px, 466px);
   }
 }

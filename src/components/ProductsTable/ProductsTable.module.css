@@ -29,6 +29,10 @@
     border-top: 1px solid var(--color-border-default);
     background: var(--color-bg-subtle);
     color: var(--color-text-tertiary);
+
+    @media (min-width: 1280px) and (max-height: 937px) {
+      height: var(--size-control);
+    }
   }
 
   & tbody td {
@@ -107,6 +111,11 @@
   position: relative;
   height: var(--size-row);
   transition: background-color var(--duration-fast) var(--ease-enter);
+
+  /* Compact: the 36px name and SKU with 4px above and below. */
+  @media (min-width: 1280px) and (max-height: 937px) {
+    height: calc(var(--size-control) + 2 * var(--space-1));
+  }
 
   @media (hover: hover) {
     &:hover {

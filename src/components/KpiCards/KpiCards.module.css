@@ -20,6 +20,11 @@
   @media (min-width: 1280px) {
     padding-inline: var(--space-5);
   }
+
+  @media (min-width: 1280px) and (max-height: 937px) {
+    row-gap: var(--space-1);
+    padding-block: var(--space-3);
+  }
 }
 
 .label {
@@ -34,6 +39,10 @@
   padding: var(--space-1-5);
   border-radius: var(--radius-md);
   background: var(--color-bg-accent-subtle);
+
+  @media (min-width: 1280px) and (max-height: 937px) {
+    padding: var(--space-1);
+  }
 
   svg {
     width: 16px;
