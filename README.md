@@ -38,10 +38,11 @@ I broke the [brief](docs/brief.md) into a [15-step plan](docs/plan.md) before wr
 reached its usage limit, I extracted the colours, typography, spacing and effects by hand into
 [design-specs.md](docs/design-specs.md) and exported the screens for comparison. I used the Modern Web Guidance skill to
 establish accessibility and web platform guidelines before implementation. Claude Code then implemented one step at a
-time under the rules in [CLAUDE.md](CLAUDE.md): stay within scope, use documented tokens, don't invent requirements,
-and never commit or push. I inspected the changes, compared the running app with the Figma exports, and used separate
-Claude Code sessions and Codex for independent reviews. I decided which findings to address and committed and
-pushed the changes myself. The [AI log](docs/ai-log.md) records the decisions and corrections.
+time under the rules in [CLAUDE.md](CLAUDE.md): stay within scope, use documented tokens, and don't invent
+requirements. I inspected the changes, compared the running app with the Figma exports, and used separate
+Claude Code sessions and Codex for independent reviews. I decided which findings to address and approved the
+changes. Claude Code then ran the commits and pushes at my request. The [AI log](docs/ai-log.md) records the
+decisions and corrections.
 
 The reviews identified several regressions: making the chart tooltips hoverable let the Week 43 tooltip block the
 Week 44 point at 1280 px, and pressing a product row reduced the low-stock text contrast below WCAG AA. Codex also
